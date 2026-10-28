@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>FetBook v4.1 — Дача (Зал)</title>
+<div class="login-subtitle">WaiterBook</div>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+
 <style>
 * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
 :root {
@@ -209,6 +210,195 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif
 .lightbox-close { position:absolute; top:20px; right:20px; width:44px; height:44px; background:rgba(255,255,255,0.15); border:none; border-radius:50%; color:#fff; font-size:24px; cursor:pointer; display:flex; align-items:center; justify-content:center; }
 .lightbox-close:hover { background:rgba(255,255,255,0.3); }
 .lightbox-caption { position:absolute; bottom:20px; left:50%; transform:translateX(-50%); color:#fff; font-size:14px; background:rgba(0,0,0,0.6); padding:8px 16px; border-radius:20px; }
+/* ===== PATCH v1.0 WAITERBOOK: палитра SousChefBook ===== */
+
+/* Тёмная тема — по умолчанию и theme-dark */
+body, body.theme-dark {
+  --bg-primary: #0a0908;
+  --bg-secondary: #1c1a18;
+  --bg-card: rgba(28,26,24,0.72);
+  --bg-card-hover: #2a2724;
+  --bg-input: #1c1a18;
+  --accent-primary: #c9b896;
+  --accent-secondary: #b8a684;
+  --accent-soft: #d9c9a8;
+  --text-primary: #e8e4df;
+  --text-secondary: #b8b2ab;
+  --text-muted: #9a9590;
+  --border: rgba(201,184,150,0.15);
+  --border-strong: rgba(201,184,150,0.3);
+  --status-green: #7fb069;
+  --status-yellow: #e9c46a;
+  --status-red: #c75146;
+  --status-blue: #7fa8c9;
+  --shadow: rgba(0,0,0,0.5);
+  --shadow-hover: rgba(0,0,0,0.7);
+}
+
+/* Светлая тема — тёплый беж + золото */
+body.theme-light {
+  --bg-primary: #f5f2ed;
+  --bg-secondary: #ebe6dd;
+  --bg-card: #ffffff;
+  --bg-card-hover: #faf7f2;
+  --bg-input: #ebe6dd;
+  --accent-primary: #8a7350;
+  --accent-secondary: #a08a62;
+  --accent-soft: #b8a684;
+  --text-primary: #1c1a18;
+  --text-secondary: #5a5550;
+  --text-muted: #8a8580;
+  --border: #ddd5c8;
+  --border-strong: #c9bfae;
+  --status-green: #5a8a4a;
+  --status-yellow: #c9a227;
+  --status-red: #b0443a;
+  --status-blue: #4a7a9a;
+  --shadow: rgba(0,0,0,0.08);
+  --shadow-hover: rgba(0,0,0,0.15);
+}
+/* ===== PATCH v1.1: шрифты + кнопка темы ===== */
+
+/* Заголовки и логотип — Georgia, «ресторанный» вид */
+.logo,
+.login-logo,
+.category-title,
+.section-title,
+.knowledge-title,
+.qa-question,
+.modal-title,
+.dish-name {
+  font-family: Georgia, 'Times New Roman', 'Playfair Display', serif;
+}
+
+.logo,
+.login-logo {
+  letter-spacing: 6px;
+}
+
+/* Подзаголовки/мелочь — системный, чтобы читалось */
+.subtitle,
+.version,
+.login-subtitle,
+.login-hint {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Кнопка темы — аккуратная, с иконкой */
+.theme-toggle {
+  padding: 8px 12px !important;
+  gap: 6px !important;
+  border-radius: 20px !important;
+}
+.theme-toggle .theme-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+.theme-toggle .theme-label {
+  font-size: 12px;
+  font-weight: 500;
+}
+/* ===== PATCH v1.2: шрифты (современный) + контраст светлой темы ===== */
+
+/* Заголовки — системный sans-serif с широким трекингом (современный ресторанный стиль) */
+.logo,
+.login-logo,
+.category-title,
+.section-title,
+.knowledge-title,
+.qa-question,
+.modal-title,
+.dish-name {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.logo,
+.login-logo {
+  letter-spacing: 8px;
+  font-weight: 700;
+}
+
+/* Подзаголовки/мелочь — тот же системный */
+.subtitle,
+.version,
+.login-subtitle,
+.login-hint {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Кнопка темы */
+.theme-toggle {
+  padding: 8px 12px !important;
+  gap: 6px !important;
+  border-radius: 20px !important;
+}
+.theme-toggle .theme-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+.theme-toggle .theme-label {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Светлая тема — контрастнее акценты и текст */
+body.theme-light {
+  --accent-primary: #6b5a3e;
+  --accent-secondary: #857150;
+  --accent-soft: #a08a62;
+  --text-primary: #14120f;
+  --text-secondary: #4a453f;
+  --text-muted: #7a746c;
+  --border: #d4cab8;
+  --border-strong: #b8a98f;
+}
+/* ===== PATCH v1.3: Фикс светлой темы ===== */
+body.theme-light .header {
+  background: var(--bg-secondary) !important;
+  border-bottom: 2px solid var(--accent-primary) !important;
+}
+body.theme-light .bottom-nav {
+  background: var(--bg-card) !important;
+  border-top: 1px solid var(--border) !important;
+  box-shadow: 0 -4px 12px rgba(0,0,0,0.05);
+}
+body.theme-dark .header {
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, #1a1816 100%) !important;
+}
+body.theme-dark .bottom-nav {
+  background: linear-gradient(to top, var(--bg-primary), rgba(28,26,24,0.95)) !important;
+}
+.quiz-option {
+  padding: 14px 16px;
+  background: var(--bg-secondary);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.quiz-option:hover:not(:disabled) {
+  border-color: var(--accent-primary);
+  background: var(--bg-card-hover);
+}
+.quiz-option.correct {
+  background: rgba(127,176,105,0.2) !important;
+  border-color: var(--success) !important;
+  color: var(--success) !important;
+}
+.quiz-option.wrong {
+  background: rgba(199,81,70,0.2) !important;
+  border-color: var(--danger) !important;
+  color: var(--danger) !important;
+}
+.quiz-option:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
 </style>
 <base target="_blank">
 </head>
@@ -246,9 +436,9 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif
       <div class="logo">ДАЧА</div>
       <div style="display:flex;align-items:center;gap:8px;margin-left:auto;">
         <button class="theme-toggle" id="themeToggle" type="button" onclick="nextTheme()">
-          <span class="theme-icon" id="themeIcon">🌅</span>
-          <span class="theme-label" id="themeLabel">Закат</span>
-        </button>
+  <span class="theme-icon" id="themeIcon">🌙</span>
+  <span class="theme-label" id="themeLabel">Тёмная</span>
+</button>
         <div class="user-badge" id="userBadge" onclick="logout()">
           <span class="role-dot" id="roleDot"></span>
           <span id="userName">Гость</span>
@@ -256,10 +446,12 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif
         </div>
       </div>
     </div>
-    <div class="subtitle">FetBook v4.1 — Меню для гостей</div>
+<div class="subtitle">WaiterBook — База знаний и обучение</div>
     <div class="version" id="versionText">Загрузка...</div>
   </header>
-
+  <div style="padding: 16px 16px 0 16px;">
+    <button class="login-btn" style="width: 100%; background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%); color: #0a0908; border: none; padding: 12px; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 4px 12px var(--accent-glow);" onclick="startOnboarding()">🚀 Я тут первый день (Инструктаж)</button>
+  </div>
   <div class="search-container" id="searchContainer">
     <input type="text" class="search-box" id="searchBox" placeholder="Поиск по названию, составу или номеру ТК...">
   </div>
@@ -292,7 +484,27 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif
     <button class="allergen-btn" data-allergen="соя">🫘 Сои</button>
     <button class="allergen-btn" data-allergen="вегетарианское">🥕 Вегетарианское</button>
   </div>
-
+  <!-- ДОСКА СМЕНЫ -->
+  <div id="boardSection" style="padding: 16px 16px 0 16px;">
+    <div style="background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 16px; padding: 16px; box-shadow: 0 2px 8px var(--shadow);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <div style="font-size: 15px; font-weight: 600; color: var(--accent-primary);">📢 Доска смены</div>
+        <button class="admin-btn" id="addAnnounceBtn" style="display: none; padding: 4px 10px; font-size: 11px;" onclick="event.stopPropagation(); addNewAnnouncement()">➕ Объявление</button>
+      </div>
+      
+      <div id="announcementsList" style="font-size: 14px; color: var(--text-primary); line-height: 1.5; min-height: 40px;">
+        <div style="color: var(--text-muted); font-style: italic;">Нет активных объявлений</div>
+      </div>
+      
+            <div id="handoverList" style="margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--border); display: block;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <div style="font-size: 11px; color: var(--status-yellow); text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">🔄 Передача смены</div>
+          <button class="admin-btn" style="padding: 2px 8px; font-size: 10px; border-color: var(--status-yellow); color: var(--status-yellow);" onclick="addNewHandover()">➕ Сдать смену</button>
+        </div>
+        <div id="handoverText" style="font-size: 13px; color: var(--text-secondary);"></div>
+      </div>
+    </div>
+  </div>
   <main class="content" id="menuContent"></main>
 
   <main class="content qa-section" id="qaContent">
@@ -618,758 +830,296 @@ body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif
         </div>
   </main>
 
-  <main class="content knowledge-section" id="knowledgeContent">
+    <main class="content knowledge-section" id="knowledgeContent">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
-      <div class="category-title" style="margin-top:0;">📚 Знания — для официантов</div>
-      <button class="admin-btn" id="addKnowledgeBtn" style="display:none;" onclick="event.stopPropagation();addNewKnowledge()">➕ Добавить знание</button>
+      <div class="category-title" style="margin-top:0;">🎓 Обучение официанта</div>
+      <button class="admin-btn" id="addKnowledgeBtn" style="display:none;" onclick="event.stopPropagation();addNewKnowledge()">➕ Добавить урок</button>
     </div>
 
-        <div class="knowledge-card" data-kn-id="kn__стейки_виды_и_особенности" onclick="toggleKnowledge(this)">
-            <div class="knowledge-header">
-                <div class="knowledge-title">🥩 Стейки: виды и особенности</div>
-                <div class="knowledge-toggle">▼</div>
-            </div>
-            <div class="knowledge-content">
-                <h4>Рибай (Ribeye) — толстый край</h4>
-                <ul>
-                    <li>Мраморная говядина с жировой прожилкой по центру</li>
-                    <li>Самый <span class="highlight">сочный и ароматный</span> стейк — жир таёт при жарке</li>
-                    <li>Идеальная прожарка: <span class="highlight">Medium Rare — Medium</span></li>
-                    <li>Вес: 180-191г | Время: 15-20 мин</li>
-                    <li>Подаётся с чесноком, розмарином, сливочным маслом</li>
-                </ul>
-                <div class="pairing-box">
-                    🍷 <strong>Пейринг:</strong> Каберне Совиньон, Мерло, Сира. Танины балансируют жирность.
-                </div>
+    <div class="knowledge-card" data-kn-id="mod_1_rol" onclick="toggleKnowledge(this)">
+      <div class="knowledge-header"><div class="knowledge-title">1. Роль официанта в «Даче»</div><div class="knowledge-toggle">▼</div></div>
+      <div class="knowledge-content">
+        <p><strong>Ты — лицо заведения.</strong> Гость не видит кухню и шефа. Он видит тебя. Твоя задача — сделать так, чтобы он вернулся.</p>
+        <ul><li>Улыбка и первое впечатление (за 7 секунд).</li><li>Уверенность в меню: не «я не знаю», а «сейчас уточню».</li><li>Опрятный вид: чистая форма, фартук, собранные волосы.</li></ul>
+        <div class="tip-box">💡 <strong>Совет:</strong> Гость пришёл провести время, а не просто поесть. Еда — это повод. Твоя забота важнее скорости.</div>
+      </div>
+    </div>
 
-                <h4>Филе Миньон (Tenderloin) — вырезка</h4>
-                <ul>
-                    <li>Самое <span class="highlight">нежное мясо</span> — мышца не работает</li>
-                    <li>Почти без жира, очень мягкая текстура</li>
-                    <li>Идеальная прожарка: <span class="highlight">Medium</span> (на Rare может быть жёстким)</li>
-                    <li>Вес: 196г | Время: 15-20 мин</li>
-                </ul>
-                <div class="pairing-box">
-                    🍷 <strong>Пейринг:</strong> Пино Нуар, лёгкое Бордо. Не перебивает нежный вкус.
-                </div>
+    <div class="knowledge-card" data-kn-id="mod_2_vstrecha" onclick="toggleKnowledge(this)">
+      <div class="knowledge-header"><div class="knowledge-title">2. Встреча гостя</div><div class="knowledge-toggle">▼</div></div>
+      <div class="knowledge-content">
+        <p><strong>1. Улыбка + приветствие</strong> — как только гость зашёл. «Добрый день / вечер!»<br>
+        <strong>2. Быстрая посадка</strong> — «Проходите, садитесь где удобно». Не таскать по залу.<br>
+        <strong>3. Дети?</strong> — сразу предложить стульчик и детское меню.<br>
+        <strong>4. Меню и вода</strong> — принести сразу, без просьбы.</p>
+        <div class="tip-box">💡 <strong>Если нет мест:</strong> Честно скажи: «Сейчас все заняты, подождёте 15 минут?». Предложи меню пока ждут.</div>
+      </div>
+    </div>
 
-                <h4>Стриплойн (Striploin) — тонкий край</h4>
-                <ul>
-                    <li>Баланс мяса и жира — <span class="highlight">универсальный выбор</span></li>
-                    <li>Плотная текстура, насыщенный вкус</li>
-                    <li>Идеальная прожарка: <span class="highlight">Medium Rare — Medium</span></li>
-                    <li>Вес: 200г | Время: 15-20 мин</li>
-                </ul>
+    <div class="knowledge-card" data-kn-id="mod_3_podhod" onclick="toggleKnowledge(this)">
+      <div class="knowledge-header"><div class="knowledge-title">3. Первый подход к столику</div><div class="knowledge-toggle">▼</div></div>
+      <div class="knowledge-content">
+        <p><strong>Тайминг:</strong> 3–5 минут после посадки. Не раньше (дай осмотреться), не позже (гость начнёт нервничать).</p>
+        <ul><li>✅ «Добрый вечер. Я готов принять заказ, когда вы будете готовы».</li><li>❌ «Вы готовы сделать заказ?» (давит).</li></ul>
+        <div class="tip-box">💡 <strong>Если гость долго выбирает:</strong> «Что предпочитаете: мясо, рыбу или что-то лёгкое?» — это сужает выбор и ускоряет заказ.</div>
+      </div>
+    </div>
 
-                <h4>Пиканья (Picanha) — крышка бедра</h4>
-                <ul>
-                    <li>Бразильская классика — <span class="highlight">круглый кусок с толстым жировым слоем</span></li>
-                    <li>Жир снаружи, мясо внутри — при жарке жир пропитывает мясо</li>
-                    <li>Идеальная прожарка: <span class="highlight">Medium Rare</span></li>
-                    <li>Вес: 160г | Время: 15-20 мин</li>
-                </ul>
+    <div class="knowledge-card" data-kn-id="mod_4_zakaz" onclick="toggleKnowledge(this)">
+      <div class="knowledge-header"><div class="knowledge-title">4. Приём заказа и скрипты</div><div class="knowledge-toggle">▼</div></div>
+      <div class="knowledge-content">
+        <p><strong>Если гость спрашивает «Что вкусно?»:</strong><br>
+        ❌ «У нас всё вкусно» (отмазка).<br>
+        ✅ «Сегодня гости часто берут Рибай. Лично мне нравится Пиканья — сочнее. Вам какое мясо больше по душе?»</p>
+        <p><strong>Апсейл:</strong> К стейку — бокал красного. К бургеру — гренки с айоле. К десерту — кофе.</p>
+        <p><strong>Повтор заказа:</strong> «Итак: салат Дача, стейк Рибай medium rare, бокал Каберне. Всё верно?»</p>
+        <div class="tip-box">💡 <strong>Запрещённые фразы:</strong> «Я не знаю» → «Сейчас уточню». «Я вас услышал» → «Понял, отлично».</div>
+      </div>
+    </div>
 
-                <h4>Скерт (Skirt) — диафрагма</h4>
-                <ul>
-                    <li>Плотное, <span class="highlight">выраженный вкус</span> — мясной "характер"</li>
-                    <li>Быстро готовится, нельзя пережарить</li>
-                    <li>Идеальная прожарка: <span class="highlight">Medium Rare</span> (иначе жёсткий)</li>
-                    <li>Вес: 142г | Время: 15-20 мин</li>
-                </ul>
+    <div class="knowledge-card" data-kn-id="mod_5_allergeny" onclick="toggleKnowledge(this)">
+      <div class="knowledge-header"><div class="knowledge-title">5. Аллергены (критически важно)</div><div class="knowledge-toggle">▼</div></div>
+      <div class="knowledge-content">
+        <p>Всегда уточняй: <span class="highlight">«Что именно исключаем?»</span> (не все «без глютена» одинаковы).</p>
+        <p>Уточни строгость: <span class="highlight">«Трассировка или просто состав?»</span>.</p>
+        <p><strong>Сообщи кухне</strong> — напиши на чеке или передай шефу лично. Не гадай. Если не уверен — скажи «Уточню у кухни».</p>
+        <div class="tip-box" style="background:rgba(239,68,68,0.1); border-left:3px solid #ef4444;">⚠️ <strong>Важно:</strong> Салат Цезарь — сухарики (глютен). Соусы бешамель и цезарь — лактоза. Внимательно смотри карточку блюда во вкладке «Меню».</div>
+      </div>
+    </div>
 
-                <div class="tip-box">
-                    📌 <strong>Ключевое правило:</strong> Все стейки отдыхают 3-5 минут после жарки — соки распределяются. Резать сразу = сухое мясо.
-            </div>
-            <div class="admin-controls" style="display:none;">
-                <button class="admin-btn" data-action="edit-kn">✏️ Редактировать</button>
-                <button class="admin-btn delete chef-only" data-action="delete-kn">🗑️ Удалить</button>
-            </div>
-        </div>
-        </div>
+    <div class="knowledge-card" data-kn-id="mod_6_podacha" onclick="toggleKnowledge(this)">
+      <div class="knowledge-header"><div class="knowledge-title">6. Подача и контроль</div><div class="knowledge-toggle">▼</div></div>
+      <div class="knowledge-content">
+        <ul><li>Подавать с правой стороны гостя.</li><li>Горячие тарелки — предупредить: «Осторожно, тарелка горячая».</li><li>Назвать блюдо: «Ваш стейк рибай, medium rare».</li></ul>
+        <p><strong>Контроль через 2-3 минуты:</strong> «Всё ли вас устраивает?» (не «Всё нормально?»).</p>
+        <div class="tip-box">💡 <strong>Сигналы, что гость закончил:</strong> отодвинул тарелку, положил приборы. Не спрашивай «Вы закончили?» — лучше: «Принести десертное меню?»</div>
+      </div>
+    </div>
 
-        <div class="knowledge-card" data-kn-id="kn__мираторг_о_производителе" onclick="toggleKnowledge(this)">
-            <div class="knowledge-header">
-                <div class="knowledge-title">🐄 Мираторг: о производителе</div>
-                <div class="knowledge-toggle">▼</div>
-            </div>
-            <div class="knowledge-content">
-                <p><strong>Мираторг</strong> — крупнейший производитель мраморной говядины в России. Особенности:</p>
-                <ul>
-                    <li><span class="highlight">Порода:</span> Aberdeen Angus — чёрный ангус, премиальная мясная порода</li>
-                    <li><span class="highlight">Кормление:</span> зерновое откормление 200+ дней — формирует мраморность</li>
-                    <li><span class="highlight">Выдержка (Dry Aging):</span> мясо созревает в холодильнике 21-28 дней — концентрация вкуса</li>
-                    <li><span class="highlight">Мраморность:</span> от 3 до 6 баллов (по японской шкале BMS)</li>
-                </ul>
-                <h4>Что такое мраморность?</h4>
-                <p>Мраморность — это внутримышечный жир (не подкожный). Чем выше — тем:</p>
-                <ul>
-                    <li>✓ Сочнее мясо</li>
-                    <li>✓ Мягче текстура</li>
-                    <li>✓ Насыщеннее вкус</li>
-                    <li>✓ Быстрее готовится</li>
-                </ul>
-                <div class="tip-box">
-                    📌 <strong>Для гостя:</strong> "Наши стейки — от Мираторг, мраморная говядина породы Ангус. Мясо выдерживается 21 день, поэтому оно такое сочное и ароматное."
-            </div>
-            <div class="admin-controls" style="display:none;">
-                <button class="admin-btn" data-action="edit-kn">✏️ Редактировать</button>
-                <button class="admin-btn delete chef-only" data-action="delete-kn">🗑️ Удалить</button>
-            </div>
-        </div>
-        </div>
+    <div class="knowledge-card" data-kn-id="mod_7_schet" onclick="toggleKnowledge(this)">
+      <div class="knowledge-header"><div class="knowledge-title">7. Счёт и прощание</div><div class="knowledge-toggle">▼</div></div>
+      <div class="knowledge-content">
+        <p><strong>Подача счёта:</strong> по первому намёку (жест рукой). Не спрашивай «Вам счёт или ещё посидите?» — это давит.</p>
+        <p>Если компания — уточни: «Вам один счёт или раздельно?»</p>
+        <p><strong>Оплата картой:</strong> принести терминал. Не уходить с картой гостя.</p>
+        <div class="tip-box">💡 <strong>Прощание:</strong> «Спасибо, что были с нами. Ждём вас снова!». Последнее впечатление — самое сильное.</div>
+      </div>
+    </div>
 
-        <div class="knowledge-card" data-kn-id="kn__мангал_что_важно_знать" onclick="toggleKnowledge(this)">
-            <div class="knowledge-header">
-                <div class="knowledge-title">🔥 Мангал: что важно знать</div>
-                <div class="knowledge-toggle">▼</div>
-            </div>
-            <div class="knowledge-content">
-                <h4>Шашлык из свиной шеи</h4>
-                <ul>
-                    <li>Шея — <span class="highlight">самая сочная часть</span> свинины для шашлыка</li>
-                    <li>Много межмышечного жира — не высыхает на огне</li>
-                    <li>Подаётся с лавашом, маринованным луком, зеленью</li>
-                    <li>Вес: 252г | Время: 10-15 мин</li>
-                </ul>
+    <div class="knowledge-card" data-kn-id="mod_8_zhaloby" onclick="toggleKnowledge(this)">
+      <div class="knowledge-header"><div class="knowledge-title">8. Жалобы и конфликты</div><div class="knowledge-toggle">▼</div></div>
+      <div class="knowledge-content">
+        <p><strong>Алгоритм:</strong> Слушать → Извиниться → Предложить решение → Действовать → Проверить через 5 минут.</p>
+        <ul><li><strong>Долго готовят:</strong> «Прошу прощения. Блюдо почти готово. Принести закуску за счёт заведения?»</li><li><strong>Холодное блюдо:</strong> «Переготовим сразу же».</li><li><strong>Гость пьян:</strong> Не спорить. Позвать админа/шефа.</li></ul>
+        <div class="tip-box">💡 <strong>Золотое правило:</strong> Гость не всегда прав, но он всегда гость. Репутация дороже одного блюда.</div>
+      </div>
+    </div>
 
-                <h4>Шашлык из куриного бедра</h4>
-                <ul>
-                    <li>Бедро сочнее грудки — <span class="highlight">не пересыхает</span></li>
-                    <li>Мягкое, нежное мясо с дымком</li>
-                    <li>Вес: 256г | Время: 10-15 мин</li>
-                </ul>
+    <div class="knowledge-card" data-kn-id="mod_9_taymingi" onclick="toggleKnowledge(this)">
+      <div class="knowledge-header"><div class="knowledge-title">9. Тайминги (Золотые правила)</div><div class="knowledge-toggle">▼</div></div>
+      <div class="knowledge-content">
+        <ul><li><span class="highlight">3-5 мин</span> — первый подход после посадки.</li><li><span class="highlight">10 мин</span> — салаты и закуски.</li><li><span class="highlight">15-20 мин</span> — горячее.</li><li><span class="highlight">2-3 мин</span> — контроль после подачи.</li><li><span class="highlight">Мгновенно</span> — счёт по запросу.</li></ul>
+        <div class="tip-box">💡 <strong>Если задержка:</strong> Подойди первым и скажи: «Прошу прощения, на кухне запара, ваше блюдо будет через 5 минут». Гость оценит честность.</div>
+      </div>
+    </div>
 
-                <h4>Каре барашка</h4>
-                <ul>
-                    <li>Молодой баран — <span class="highlight">нежное, без специфического запаха</span></li>
-                    <li>Подаётся с черри, кинзой, лавашем, бальзамиком</li>
-                    <li>Восточный акцент — рекомендуй к красному вину</li>
-                    <li>Вес: 373г | Время: 10-15 мин</li>
-                </ul>
+    <div class="knowledge-card" data-kn-id="mod_10_loyalnost" onclick="toggleKnowledge(this)">
+      <div class="knowledge-header"><div class="knowledge-title">10. Карта лояльности</div><div class="knowledge-toggle">▼</div></div>
+      <div class="knowledge-content">
+        <p><strong>После принятия заказа</strong> — сразу спрашиваем у гостей, есть ли у них наша карта лояльности. Если нет — предлагаем оформить по QR-коду на тейблах.</p>
+        <div class="tip-box" style="background:rgba(239,68,68,0.1); border-left:3px solid #ef4444;">⚠️ <strong>Важно:</strong> Карта начинает действовать через <span class="highlight">30 минут</span> после оформления. Предлагайте оформить её <strong>сразу</strong>!</div>
+        <h4>Уровни:</h4>
+        <ul>
+          <li>🤝 <strong>«Приятель»</strong> (0 - 150 000 ₽): Кэшбэк 5%, списание до 30%.</li>
+          <li>🤜🤛 <strong>«Дружище»</strong> (150 000 - 300 000 ₽): Кэшбэк 6%, списание до 30%.</li>
+          <li>❤️ <strong>«Лучший друг»</strong> (от 300 000 ₽): Кэшбэк 7%, списание до 50%.</li>
+        </ul>
+        <p>1 бонус = 1 рубль. На бизнес-ланчи списать нельзя, но начисляются они в обычном порядке.</p>
+        <div class="tip-box">💡 <strong>Когда гость просит счёт:</strong> Просим отсканировать QR-код и уточняем: «Списываем бонусы или оставляем?»</div>
+      </div>
+    </div>
 
-                <h4>Колбаски (куриные / свиные)</h4>
-                <ul>
-                    <li><span class="highlight">Наши рецепты</span> — рубленые, не фаршевые</li>
-                    <li>Хрустящая оболочка, сочная начинка</li>
-                    <li>Подаются с квашеной капустой, маринованными огурцами, лавашем</li>
-                    <li>Свиные острее куриных — уточняйте предпочтения гостя</li>
-                </ul>
+    <div class="knowledge-card" data-kn-id="mod_11_pos" onclick="toggleKnowledge(this)">
+      <div class="knowledge-header"><div class="knowledge-title">11. POS и касса (без ошибок)</div><div class="knowledge-toggle">▼</div></div>
+      <div class="knowledge-content">
+        <ul>
+          <li>Пробивай блюда <strong>сразу</strong> при принятии заказа, а не перед подачей.</li>
+          <li>Проверяй стоп-лист перед сменой и в течение дня (вдруг что-то закончилось).</li>
+          <li>Если пробил не то — не удаляй чек сам, позови администратора. </li>
+          <li>При оплате картой всегда проверяй сумму на терминале вслух: «С вас 2 500 рублей».</li>
+        </ul>
+        <div class="tip-box">💡 <strong>Совет:</strong> Если гость просит объединить столы или перенести блюда — сразу зови админа, сам не трогай систему.</div>
+      </div>
+    </div>
 
-                <h4>Бургер классический</h4>
-                <ul>
-                    <li>Котлета из <span class="highlight">говядины</span> (не свино-говяжья)</li>
-                    <li>Булочка бриошь — сладковатая, мягкая</li>
-                    <li>Сыр чеддер, айсберг, красный лук</li>
-                    <li>Вес: 320г | Время: 10-15 мин</li>
-                </ul>
+    <div class="knowledge-card" data-kn-id="mod_12_cheklist" onclick="toggleKnowledge(this)">
+      <div class="knowledge-header"><div class="knowledge-title">12. Чек-лист смены</div><div class="knowledge-toggle">▼</div></div>
+      <div class="knowledge-content">
+        <h4>Открытие:</h4>
+        <ul><li>Форма чистая, бейдж на месте.</li><li>Проверить брони и стоп-лист.</li><li>Салфетки, приборы, меню на столах.</li></ul>
+        <h4>Закрытие:</h4>
+        <ul><li>Убрать столы, сдать смену (написать в Доску смены).</li><li>Сдать выручку, закрыть смену в POS.</li><li>Выключить свет, музыку (если последний).</li></ul>
+        <div class="tip-box">💡 <strong>Правило:</strong> Смена не заканчивается, пока следующий официант не прочитал твою передачу.</div>
+      </div>
+    </div>
 
-                <div class="tip-box">
-                    📌 <strong>Ключевое правило мангала:</strong> Всё готовится на углях, не на газе. Дымок — это фишка, не дефект. Если гость жалуется на дымный запах — объясни, что это "вкус мангала".
-            </div>
-            <div class="admin-controls" style="display:none;">
-                <button class="admin-btn" data-action="edit-kn">✏️ Редактировать</button>
-                <button class="admin-btn delete chef-only" data-action="delete-kn">🗑️ Удалить</button>
-            </div>
-        </div>
-        </div>
+    <div class="knowledge-card" data-kn-id="mod_13_stoplist" onclick="toggleKnowledge(this)">
+      <div class="knowledge-header"><div class="knowledge-title">13. Стоп-лист и сезонность</div><div class="knowledge-toggle">▼</div></div>
+      <div class="knowledge-content">
+        <p><strong>Если блюдо закончилось:</strong></p>
+        <ul>
+          <li>Не говори «У нас это кончилось, всё разобрали». </li>
+          <li>Скажи: «К сожалению, Том-Ям сегодня уже разобрали, но у нас есть отличный Чаудер — он даже сытнее».</li>
+          <li>Всегда предлагай <strong>альтернативу</strong> той же категории (суп на суп, мясо на мясо).</li>
+        </ul>
+        <div class="tip-box">💡 <strong>Сезонность:</strong> Летом топ — салаты и окрошка. Зимой — наваристые супы и мангал. Предлагай то, что актуально сейчас.</div>
+      </div>
+    </div>
 
-        <div class="knowledge-card" data-kn-id="kn__соусы_гид_для_официанта" onclick="toggleKnowledge(this)">
-            <div class="knowledge-header">
-                <div class="knowledge-title">🍝 Соусы: гид для официанта</div>
-                <div class="knowledge-toggle">▼</div>
-            </div>
-            <div class="knowledge-content">
-                <h4>Цезарь</h4>
-                <ul>
-                    <li>База: <span class="highlight">яйцо + пармезан + анчоусы + оливковое масло + лимон</span></li>
-                    <li>Вкус: насыщенный, умами, слегка рыбный (от анчоусов)</li>
-                    <li>Где используется: Салат Цезарь, Пицца Цезарь</li>
-                    <li>Аллергены: лактоза, яйца, рыба (анчоусы)</li>
-                </ul>
+    <div class="knowledge-card" data-kn-id="mod_14_komanda" onclick="toggleKnowledge(this)">
+      <div class="knowledge-header"><div class="knowledge-title">14. Работа с командой</div><div class="knowledge-toggle">▼</div></div>
+      <div class="knowledge-content">
+        <ul>
+          <li>Не перекладывай на кухню свои ошибки (забыл пробить — сам иди разбирайся).</li>
+          <li>Помогай коллегам — если у тебя свободная минута, вынеси чужой заказ.</li>
+          <li>Сообщай админу о проблемах (пьяный гость, сломался терминал) — не жди, пока станет хуже.</li>
+        </ul>
+        <div class="tip-box">💡 <strong>Главное:</strong> Зал — это одна команда. Один затупил — страдают все. Подставляй плечо.</div>
+      </div>
+    </div>
 
-                <h4>Бешамель</h4>
-                <ul>
-                    <li>База: <span class="highlight">сливки + молоко + сливочное масло + мука</span></li>
-                    <li>Вкус: нежный, сливочный, универсальный</li>
-                    <li>Где используется: Пицца Гарганзола, Пицца Дачная, Пицца Морской коктейль, Запечённые креветки</li>
-                    <li>Аллергены: лактоза, глютен</li>
-                </ul>
+    <div class="knowledge-card" data-kn-id="mod_15_vneshniy" onclick="toggleKnowledge(this)">
+      <div class="knowledge-header"><div class="knowledge-title">15. Внешний вид и гигиена</div><div class="knowledge-toggle">▼</div></div>
+      <div class="knowledge-content">
+        <ul>
+          <li>Чистая форма, без пятен и запаха.</li>
+          <li>Фартук — всегда на себе.</li>
+          <li>Руки — чистые, ногти — короткие.</li>
+          <li>Волосы — собраны, борода — опрятна.</li>
+          <li>Духи — умеренно, не резко.</li>
+        </ul>
+        <div class="tip-box">💡 <strong>Первое впечатление:</strong> Гость оценивает официанта за 7 секунд. Улыбка, чистота, уверенность — до того, как ты открыл рот.</div>
+      </div>
+    </div>
+    <!-- СПРАВОЧНИКИ -->
+    <div class="category-title" style="margin-top:32px;">📚 Справочники (База знаний)</div>
 
-                <h4>Томатный (пицца-соус)</h4>
-                <ul>
-                    <li>База: <span class="highlight">томаты + чеснок + базилик + орегано</span></li>
-                    <li>Вкус: кисло-сладкий, ароматный, классический</li>
-                    <li>Где используется: Пицца Брянская, Пицца пепперони, Пицца со страчателлой</li>
-                    <li>Аллергены: нет (веган)</li>
-                </ul>
+    <div class="knowledge-card" data-kn-id="ref_steaks" onclick="toggleKnowledge(this)">
+      <div class="knowledge-header"><div class="knowledge-title">🥩 Стейки: виды и особенности</div><div class="knowledge-toggle">▼</div></div>
+      <div class="knowledge-content">
+        <h4>Рибай (Ribeye) — толстый край</h4>
+        <ul><li>Мраморная говядина с жировой прожилкой по центру.</li><li>Самый <span class="highlight">сочный и ароматный</span> стейк — жир тает при жарке.</li><li>Идеальная прожарка: <span class="highlight">Medium Rare — Medium</span>.</li><li>Вес: 180-191г | Время: 15-20 мин.</li></ul>
+        <div class="pairing-box">🍷 <strong>Пейринг:</strong> Каберне Совиньон, Мерло, Сира.</div>
+        <h4>Филе Миньон (Tenderloin) — вырезка</h4>
+        <ul><li>Самое <span class="highlight">нежное мясо</span>, почти без жира.</li><li>Идеальная прожарка: <span class="highlight">Medium</span>.</li><li>Вес: 196г | Время: 15-20 мин.</li></ul>
+        <div class="pairing-box">🍷 <strong>Пейринг:</strong> Пино Нуар, лёгкое Бордо.</div>
+        <h4>Пиканья (Picanha) — крышка бедра</h4>
+        <ul><li>Круглый кусок с толстым жировым слоем. Жир пропитывает мясо при жарке.</li><li>Идеальная прожарка: <span class="highlight">Medium Rare</span>.</li><li>Вес: 160г | Время: 15-20 мин.</li></ul>
+        <h4>Скерт (Skirt) — диафрагма</h4>
+        <ul><li>Плотное мясо, выраженный вкус. Быстро готовится, нельзя пережарить.</li><li>Идеальная прожарка: <span class="highlight">Medium Rare</span>.</li><li>Вес: 142г | Время: 15-20 мин.</li></ul>
+        <div class="tip-box">📌 <strong>Ключевое правило:</strong> Все стейки отдыхают 3-5 минут после жарки — соки распределяются.</div>
+      </div>
+    </div>
 
-                <h4>Терияки</h4>
-                <ul>
-                    <li>База: <span class="highlight">соевый соус + мёд/сахар + имбирь + чеснок</span></li>
-                    <li>Вкус: сладко-солёный, глянцевый, азиатский</li>
-                    <li>Где используется: Курица терияки, Тар-тар из говядины</li>
-                    <li>Аллергены: соя, мёд</li>
-                </ul>
+    <div class="knowledge-card" data-kn-id="ref_miratorg" onclick="toggleKnowledge(this)">
+      <div class="knowledge-header"><div class="knowledge-title">🐄 Мираторг: о производителе</div><div class="knowledge-toggle">▼</div></div>
+      <div class="knowledge-content">
+        <p><strong>Мираторг</strong> — крупнейший производитель мраморной говядины в России.</p>
+        <ul>
+          <li><span class="highlight">Порода:</span> Aberdeen Angus (чёрный ангус).</li>
+          <li><span class="highlight">Кормление:</span> зерновое откормление 200+ дней.</li>
+          <li><span class="highlight">Выдержка:</span> мясо созревает 21-28 дней — концентрация вкуса.</li>
+          <li><span class="highlight">Мраморность:</span> от 3 до 6 баллов. Внутримышечный жир делает мясо сочным.</li>
+        </ul>
+        <div class="tip-box">📌 <strong>Для гостя:</strong> "Наши стейки — от Мираторг, мраморная говядина. Мясо выдерживается 21 день, поэтому оно такое сочное."</div>
+      </div>
+    </div>
 
-                <h4>Сладкий чили</h4>
-                <ul>
-                    <li>База: <span class="highlight">чили + сахар + уксус + чеснок</span></li>
-                    <li>Вкус: сладко-острый, тягучий</li>
-                    <li>Где используется: Креветки в темпуре, Тайский салат</li>
-                    <li>Аллергены: острое</li>
-                </ul>
+    <div class="knowledge-card" data-kn-id="ref_sousy" onclick="toggleKnowledge(this)">
+      <div class="knowledge-header"><div class="knowledge-title">🍝 Соусы: гид для официанта</div><div class="knowledge-toggle">▼</div></div>
+      <div class="knowledge-content">
+        <h4>Цезарь</h4>
+        <ul><li>База: <span class="highlight">яйцо, пармезан, анчоусы, оливковое масло</span>.</li><li>Где: Салат Цезарь, Пицца Цезарь.</li><li>Аллергены: лактоза, яйца, рыба.</li></ul>
+        <h4>Бешамель</h4>
+        <ul><li>База: <span class="highlight">сливки, молоко, сливочное масло, мука</span>.</li><li>Где: Пицца Гарганзола, Дачная, Морской коктейль.</li><li>Аллергены: лактоза, глютен.</li></ul>
+        <h4>Томатный (пицца-соус)</h4>
+        <ul><li>База: <span class="highlight">томаты, чеснок, базилик, орегано</span>.</li><li>Где: Пицца Брянская, Пепперони.</li><li>Аллергены: нет (веган).</li></ul>
+        <h4>Терияки</h4>
+        <ul><li>База: <span class="highlight">соевый соус, мёд, имбирь, чеснок</span>.</li><li>Где: Курица терияки.</li><li>Аллергены: соя, мёд.</li></ul>
+      </div>
+    </div>
 
-                <h4>Ореховый</h4>
-                <ul>
-                    <li>База: <span class="highlight">грецкие орехи + чеснок + зелень + масло</span></li>
-                    <li>Вкус: насыщенный, ореховый, ароматный</li>
-                    <li>Где используется: Салат с ростбифом, Стейк-салат</li>
-                    <li>Аллергены: орехи</li>
-                </ul>
+    <div class="knowledge-card" data-kn-id="ref_mangal" onclick="toggleKnowledge(this)">
+      <div class="knowledge-header"><div class="knowledge-title">🔥 Мангал: что важно знать</div><div class="knowledge-toggle">▼</div></div>
+      <div class="knowledge-content">
+        <h4>Шашлык из свиной шеи</h4>
+        <ul><li>Шея — <span class="highlight">самая сочная часть</span> свинины. Много жира — не высыхает на огне.</li><li>Подаётся с лавашом, маринованным луком, зеленью.</li><li>Вес: 252г | Время: 10-15 мин.</li></ul>
+        <h4>Шашлык из куриного бедра</h4>
+        <ul><li>Бедро сочнее грудки — <span class="highlight">не пересыхает</span>.</li><li>Вес: 256г | Время: 10-15 мин.</li></ul>
+        <h4>Каре барашка</h4>
+        <ul><li>Молодой баран — <span class="highlight">нежное, без специфического запаха</span>.</li><li>Подаётся с черри, кинзой, бальзамиком.</li><li>Вес: 373г | Время: 10-15 мин.</li></ul>
+        <div class="tip-box">📌 <strong>Ключевое правило:</strong> Всё готовится на углях. Дымок — это фишка, а не дефект.</div>
+      </div>
+    </div>
 
-                <div class="tip-box">
-                    📌 <strong>Совет:</strong> Если гость просит соус отдельно — это нормально. Уточни у кухни, можно ли. Бешамель и цезарь — сложные в приготовлении, томатный и терияки — проще.
-            </div>
-            <div class="admin-controls" style="display:none;">
-                <button class="admin-btn" data-action="edit-kn">✏️ Редактировать</button>
-                <button class="admin-btn delete chef-only" data-action="delete-kn">🗑️ Удалить</button>
-            </div>
-        </div>
-        </div>
-
-        <div class="knowledge-card" data-kn-id="kn__рыба_и_морепродукты" onclick="toggleKnowledge(this)">
-            <div class="knowledge-header">
-                <div class="knowledge-title">🐟 Рыба и морепродукты</div>
-                <div class="knowledge-toggle">▼</div>
-            </div>
-            <div class="knowledge-content">
-                <h4>Стейк лосося (Сёмга)</h4>
-                <ul>
-                    <li>Филе с кожей — <span class="highlight">кожа хрустит, мясо нежное</span></li>
-                    <li>Маслянистая рыба, богата Омега-3</li>
-                    <li>Подаётся с лимоном</li>
-                    <li>Вес: 198г | Время: 15-20 мин</li>
-                </ul>
-                <div class="pairing-box">
-                    🥂 <strong>Пейринг:</strong> Совиньон Блан, Шардоне, Пино Гриджо. Кислотность вина балансирует жирность рыбы.
-                </div>
-
-                <h4>Тунец (стейк)</h4>
-                <ul>
-                    <li>Свежий тунец — <span class="highlight">"рыбный стейк"</span></li>
-                    <li>Мясо плотное, почти как говядина (цвет тёмно-красный)</li>
-                    <li>Подаётся с белой киноа и сливочным соусом</li>
-                    <li>Вес: 361г | Время: 15-20 мин</li>
-                </ul>
-
-                <h4>Креветки</h4>
-                <ul>
-                    <li><span class="highlight">Тигровые 16/20</span> — крупные, 16-20 шт на фунт (≈450г)</li>
-                    <li>В темпуре — хрустящие, в салате — нежные</li>
-                    <li>Аллерген: морепродукты (часто крест-аллергия с ракообразными)</li>
-                </ul>
-
-                <h4>Мидии</h4>
-                <ul>
-                    <li>В раковинах — <span class="highlight">проверяйте, все ли открылись</span> (закрытые = испорченные)</li>
-                    <li>В чаудере — судак, бекон, сельдерей, сливки</li>
-                    <li>Аллерген: морепродукты</li>
-                </ul>
-
-                <div class="tip-box">
-                    📌 <strong>Совет:</strong> Если гость заказывает рыбу — уточни, любит ли он лимон. Некоторые предпочитают без. Лосось и тунец — дорогие позиции, всегда уточняй прожарку (для тунца — Rare/Medium Rare).
-            </div>
-            <div class="admin-controls" style="display:none;">
-                <button class="admin-btn" data-action="edit-kn">✏️ Редактировать</button>
-                <button class="admin-btn delete chef-only" data-action="delete-kn">🗑️ Удалить</button>
-            </div>
-        </div>
-        </div>
-
-        <div class="knowledge-card" data-kn-id="kn__скрипты_продаж" onclick="toggleKnowledge(this)">
-            <div class="knowledge-header">
-                <div class="knowledge-title">🗣️ Скрипты продаж</div>
-                <div class="knowledge-toggle">▼</div>
-            </div>
-            <div class="knowledge-content">
-                <h4>Как предложить стейк</h4>
-                <div class="tip-box">
-                    ❌ "У нас есть стейки."<br>
-                    ✅ "Наш шеф рекомендует Рибай — мраморная говядина от Мираторг, выдержана 21 день. Сочный, с насыщенным вкусом. На Medium Rare — идеально."
-                </div>
-
-                <h4>Как предложить вино</h4>
-                <div class="tip-box">
-                    ❌ "Какое вино хотите?"<br>
-                    ✅ "К стейку Рибай отлично подойдёт Каберне Совиньон — танины обрежут жирность мяса. Или могу предложить нашего Мерло — мягче, если предпочитаете не такое танинное."
-                </div>
-
-                <h4>Как обработать возражение "дорого"</h4>
-                <div class="tip-box">
-                    ❌ "Ну, это стейк."<br>
-                    ✅ "Рибай — премиальная часть говядины, мраморная, выдержанная. Это как сравнивать обычное вино и бордо — разные уровни. Но если хотите что-то попроще — рекомендую Пиканья или Бургер, тоже отличные."
-                </div>
-
-                <h4>Как предложить десерт</h4>
-                <div class="tip-box">
-                    ❌ "Десерт будете?"<br>
-                    ✅ "У нас фирменное мороженое с топпингами на выбор. После стейка — отличное завершение. Или могу предложить вареники с вишней — тёплые, с сметаной."
-                </div>
-
-                <h4>Как работать с аллергиями</h4>
-                <div class="tip-box">
-                    ⚠️ <strong>Всегда уточняй:</strong><br>
-                    1. "Что именно исключаем?" (не все "без глютена" одинаковы)<br>
-                    2. "Насколько строго?" (трассировка или просто состав)<br>
-                    3. Сообщи кухне — напиши на чеке или передай шефу лично<br>
-                    4. Не гадай. Если не уверен — скажи "Уточню у кухни".
-            </div>
-            <div class="admin-controls" style="display:none;">
-                <button class="admin-btn" data-action="edit-kn">✏️ Редактировать</button>
-                <button class="admin-btn delete chef-only" data-action="delete-kn">🗑️ Удалить</button>
-            </div>
-        </div>
-        </div>
-   
-
-                <div class="knowledge-card" data-kn-id="kn__администратор_зала_v2" onclick="toggleKnowledge(this)">
-            <div class="knowledge-header">
-                <div class="knowledge-title">🎯 Администратор зала — база</div>
-                <div class="knowledge-toggle">▼</div>
-            </div>
-            <div class="knowledge-content">
-                <p><strong>Администратор зала = хостес + админ.</strong> В нашем кафе среднего сегмента — это одна должность. Ты встречаешь гостей, управляешь рассадкой, контролируешь смену и решаешь конфликты.</p>
-
-                <h4>1. Встреча и рассадка</h4>
-                <ul>
-                    <li><span class="highlight">Улыбка за 3 секунды</span> — как только гость переступил порог</li>
-                    <li>«Добрый вечер! Сколько человек?» — не «На сколько?»</li>
-                    <li>Рассаживай с учётом предпочтений: у окна, у стены, подальше от детей</li>
-                    <li>Если стол занят — назови время ожидания, не заставляй гостя спрашивать</li>
-                    <li>Брони проверяй заранее, имена гостей — на слуху</li>
-                </ul>
-                <div class="tip-box">
-                    💡 <strong>Трюк:</strong> «Столик у окна свободен — там закат красивый» или «У стены потише, если нужно поговорить». Гость чувствует заботу, а не просто рассадку.
-                </div>
-
-                <h4>2. Контроль смены — «админская восьмёрка»</h4>
-                <ul>
-                    <li>Ходи по залу <span class="highlight">восьмёркой</span> — с разных сторон, дважды</li>
-                    <li>Следи за чистотой столов, пола, туалетов</li>
-                    <li>Проверяй температуру, музыку, запахи в зале</li>
-                    <li>Контролируй скорость обслуживания — гость не должен ждать &gt;5 мин первого подхода</li>
-                    <li>Будь на связи с кухней — знай стоп-лист и загруженность</li>
-                </ul>
-
-                <h4>3. Решение конфликтов</h4>
-                <ul>
-                    <li><strong>Слушай</strong> — не перебивай, кивай</li>
-                    <li><strong>Извинись</strong> — «Приношу извинения, это недопустимо»</li>
-                    <li><strong>Предложи решение</strong> — «Что я могу сделать, чтобы исправить?»</li>
-                    <li><strong>Действуй</strong> — и сообщи шефу</li>
-                    <li><strong>Проверь</strong> — подойди через 5 минут: «Всё ли сейчас хорошо?»</li>
-                </ul>
-                <div class="tip-box" style="background:rgba(239,68,68,0.1); border-left:3px solid #ef4444;">
-                    ⚠️ <strong>Запрещено:</strong> спорить с гостем, отмахиваться («ну бывает»), перекладывать на официанта. Ты — лицо заведения.
-                </div>
-
-                <h4>4. Открытие смены — чек-лист</h4>
-                <ul>
-                    <li>Чистота зала, туалетов, барной стойки</li>
-                    <li>Сервировка столов — салфетки, приборы, меню</li>
-                    <li>POS-оборудование и касса — работают?</li>
-                    <li>Разменные деньги в кассе</li>
-                    <li>Все сотрудники на месте, форма опрятна</li>
-                    <li>Свет, музыка, кондиционеры — настроены</li>
-                    <li>Кухня и бар — готовы, продукты в наличии</li>
-                </ul>
-
-                <h4>5. Закрытие смены</h4>
-                <ul>
-                    <li>Все гости вышли — проверь</li>
-                    <li>Касса и отчёт за день</li>
-                    <li>Уборка зала, кухни, санузлов</li>
-                    <li>Всё оборудование выключено</li>
-                    <li>Двери закрыты, сигнализация включена</li>
-                    <li>При необходимости — короткое собрание смены</li>
-                </ul>
-
-                <h4>6. Телефон и бронирование</h4>
-                <ul>
-                    <li>Отвечай <span class="highlight">до 3-го гудка</span></li>
-                    <li>«Дача, добрый день, меня зовут [имя], чем могу помочь?»</li>
-                    <li>Записывай брони: имя, дата, время, количество, особые пожелания</li>
-                    <li>Перезванивай для подтверждения в день визита</li>
-                </ul>
-
-                <div class="tip-box" style="margin-top:12px; background:rgba(52,211,153,0.1); border-left:3px solid var(--status-green);">
-                    💡 <strong>Главное правило:</strong> Администратор — это не «тот, кто сидит у входа». Это тот, кто держит весь зал в поле зрения, предугадывает проблемы и решает их до того, как гость пожалуется.
-                </div>
-            </div>
-            <div class="admin-controls" style="display:none;">
-                <button class="admin-btn" data-action="edit-kn">✏️ Редактировать</button>
-                <button class="admin-btn delete chef-only" data-action="delete-kn">🗑️ Удалить</button>
-            </div>
-        </div>
-
-        <div class="knowledge-card" data-kn-id="kn__официант_база" onclick="toggleKnowledge(this)">
-            <div class="knowledge-header">
-                <div class="knowledge-title">🍽️ Официант — база</div>
-                <div class="knowledge-toggle">▼</div>
-            </div>
-            <div class="knowledge-content">
-                <p><strong>Официант — лицо заведения.</strong> Гость не видит кухню, не знает шефа, не общается с владельцем. Официант — это всё, что он помнит о «Даче».</p>
-
-                <h4>1. Внешний вид</h4>
-                <ul>
-                    <li>Чистая форма — без пятен, без запаха</li>
-                    <li>Фартук — всегда на себе</li>
-                    <li>Руки — чистые, ногти — короткие</li>
-                    <li>Волосы — собраны, борода — опрятна</li>
-                    <li>Духи — умеренно, не резко</li>
-                    <li>Обувь — чистая, закрытая</li>
-                </ul>
-                <div class="tip-box">
-                    💡 <strong>Первое впечатление:</strong> гость оценивает официанта за 7 секунд. Улыбка, чистота, уверенность — до того, как ты открыл рот.
-                </div>
-
-                <h4>2. Знание меню — минимум</h4>
-                <ul>
-                    <li>Знаешь состав каждого блюда — наизусть</li>
-                    <li>Знаешь аллергены — без подсказок</li>
-                    <li>Знаешь время приготовления — точно</li>
-                    <li>Знаешь пейринги — что к чему подходит</li>
-                    <li>Пробовал блюда — хотя бы основные</li>
-                </ul>
-                <div class="tip-box" style="background:rgba(239,68,68,0.1); border-left:3px solid #ef4444;">
-                    ⚠️ <strong>Критично:</strong> «Я не знаю» — запрещено. «Сейчас уточню у шефа» — нормально. Но лучше знать.
-                </div>
-
-                <h4>3. Тайминги — золотые правила</h4>
-                <ul>
-                    <li><span class="highlight">3-5 мин</span> — первый подход после посадки</li>
-                    <li><span class="highlight">10 мин</span> — салаты и закуски</li>
-                    <li><span class="highlight">15-20 мин</span> — горячее</li>
-                    <li><span class="highlight">2-3 мин</span> — контроль после подачи</li>
-                    <li><span class="highlight">Мгновенно</span> — счёт по запросу</li>
-                </ul>
-
-                <h4>4. Запрещённые фразы</h4>
-                <ul>
-                    <li>❌ «Я не знаю» → ✅ «Сейчас уточню»</li>
-                    <li>❌ «Всё нормально?» → ✅ «Всё ли вас устраивает?»</li>
-                    <li>❌ «Отличный выбор» → ✅ промолчи или скажи конкретно почему</li>
-                    <li>❌ «Я вас услышал» → ✅ «Понял, отлично»</li>
-                    <li>❌ «Что будете?» → ✅ «Что предпочитаете?»</li>
-                    <li>❌ «У нас всё вкусно» → ✅ «Сегодня гости часто берут...»</li>
-                </ul>
-
-                <h4>5. Апсейл — увеличение чека</h4>
-                <ul>
-                    <li>К стейку — вино: «К Рибай отлично подойдёт Каберне»</li>
-                    <li>К бургеру — гренки: «Наши гренки с айоле — классика»</li>
-                    <li>К основному — соус отдельно</li>
-                    <li>После основного — десерт: «Фирменное мороженое или вареники с вишней?»</li>
-                    <li>К десерту — кофе: «Свежемолотый, к вашему мороженому — идеально»</li>
-                </ul>
-                <div class="tip-box">
-                    💡 <strong>Главное:</strong> апсейл — это не навязчивость. Это помощь гостю сделать вечер лучше.
-                </div>
-
-                <h4>6. Аллергии и особые пожелания</h4>
-                <ul>
-                    <li>Всегда уточняй: «Что именно исключаем?»</li>
-                    <li>Уточни строгость: «Трассировка или просто состав?»</li>
-                    <li>Сообщи кухне — напиши на чеке или передай шефу лично</li>
-                    <li>Не гадай. Не уверен — «Уточню у кухни»</li>
-                </ul>
-
-                <h4>7. Работа с командой</h4>
-                <ul>
-                    <li>Не перекладывай на кухню свои ошибки</li>
-                    <li>Помогай коллегам — если у тебя свободная минута</li>
-                    <li>Сообщай админу о проблемах — не жди, пока станет хуже</li>
-                    <li>Уважай су-шефа на линии — он загружен</li>
-                </ul>
-
-                <div class="tip-box" style="margin-top:12px; background:rgba(52,211,153,0.1); border-left:3px solid var(--status-green);">
-                    💡 <strong>Главное правило официанта:</strong> Гость не пришёл есть. Он пришёл провести время. Еда — повод. Твоя задача — сделать это время комфортным. Улыбка, внимание, забота — важнее скорости.
-                </div>
-            </div>
-            <div class="admin-controls" style="display:none;">
-                <button class="admin-btn" data-action="edit-kn">✏️ Редактировать</button>
-                <button class="admin-btn delete chef-only" data-action="delete-kn">🗑️ Удалить</button>
-            </div>
-        </div>
-
-
-        <div class="knowledge-card" data-kn-id="kn_встреча_гостя" onclick="toggleKnowledge(this)">
-            <div class="knowledge-header">
-                <div class="knowledge-title">🤝 Как встречать гостя?</div>
-                <div class="knowledge-toggle">▼</div>
-            </div>
-            <div class="knowledge-content">
-                <p><strong>1. Улыбка + приветствие</strong> — как только гость зашёл. "Добрый день / Добрый вечер!" Достаточно — не надо раскланиваться.</p>
-                <p><strong>2. Быстрая посадка</strong> — "Проходите, садитесь где удобно" или "Вот столик у окна / у стены — как вам?" Не таскать по всему залу 5 минут.</p>
-                <p><strong>3. Дети?</strong> — если с ребёнком — сразу: "Стулчик для малыша нужен?" и меню детское.</p>
-                <p><strong>4. Меню и вода</strong> — сразу, без просьбы. "Вот меню, сейчас принесу воды". Не ждать пока попросят.</p>
-                <p><strong>5. Если занято</strong> — "Минутку, сейчас подготовлю стол". Не заставлять стоять у двери.</p>
-                <p><strong>6. Если нет мест</strong> — честно: "Сейчас все столики заняты, подождёте 15-20 минут? Можно присесть в ожидании". Предложить меню пока ждут.</p>
-                <div class="tip-box" style="margin-top:12px; background:rgba(251,191,36,0.1); border-left:3px solid var(--status-yellow); padding:10px 12px; border-radius:0 8px 8px 0;">
-                    💡 <strong>Главное в кафе:</strong> быстро и по-домашнему. Гость пришёл поесть, не на церемонию. Улыбка + быстрая посадка + сразу вода = уже половина хорошего сервиса.
-                </div>
-            </div>
-            <div class="admin-controls" style="display:none;">
-                <button class="admin-btn" data-action="edit-kn">✏️ Редактировать</button>
-                <button class="admin-btn delete chef-only" data-action="delete-kn">🗑️ Удалить</button>
-            </div>
-        </div>
-
-
-        <div class="knowledge-card" data-kn-id="kn_первый_подход_к_столику" onclick="toggleKnowledge(this)">
-            <div class="knowledge-header">
-                <div class="knowledge-title">📝 Первый подход к столику (3-5 мин)</div>
-                <div class="knowledge-toggle">▼</div>
-            </div>
-            <div class="knowledge-content">
-                <p><strong>Тайминг:</strong> подойти в течение 3-5 минут после того как гость сел. Не раньше — дайте осмотреться. Не позже — гость начнёт нервничать.</p>
-                <p><strong>Фраза-подход:</strong></p>
-                <ul style="margin:8px 0 8px 16px;">
-                    <li>✅ <strong>"Добрый вечер. Я готов принять заказ, когда вы будете готовы"</strong> — гость чувствует контроль.</li>
-                    <li>❌ "Вы готовы сделать заказ?" — давит, как на экзамене.</li>
-                    <li>❌ "Что будете?" — грубо.</li>
-                </ul>
-                <p><strong>Если гость не готов:</strong></p>
-                <ul style="margin:8px 0 8px 16px;">
-                    <li>"Конечно, изучайте меню. Я подойду через несколько минут".</li>
-                    <li>"Если нужна помощь с выбором — я рядом".</li>
-                </ul>
-                <p><strong>Что сделать сразу:</strong></p>
-                <ul style="margin:8px 0 8px 16px;">
-                    <li>Принести воды (без просьбы).</li>
-                    <li>Сообщить о спецпредложениях дня.</li>
-                    <li>Если гость первый раз — коротко о кухне: "У нас гриль-меню и домашняя паста".</li>
-                </ul>
-                <div class="tip-box" style="margin-top:12px; background:rgba(251,191,36,0.1); border-left:3px solid var(--status-yellow); padding:10px 12px; border-radius:0 8px 8px 0;">
-                    💡 <strong>Трюк:</strong> Если гость долго выбирает — подойти с вопросом "Что предпочитаете: мясо, рыбу или что-то лёгкое?" — это сужает выбор и ускоряет заказ.
-                </div>
-            </div>
-            <div class="admin-controls" style="display:none;">
-                <button class="admin-btn" data-action="edit-kn">✏️ Редактировать</button>
-                <button class="admin-btn delete chef-only" data-action="delete-kn">🗑️ Удалить</button>
-            </div>
-        </div>
-
-
-        <div class="knowledge-card" data-kn-id="kn_приём_заказа" onclick="toggleKnowledge(this)">
-            <div class="knowledge-header">
-                <div class="knowledge-title">🛎️ Приём заказа — скрипты</div>
-                <div class="knowledge-toggle">▼</div>
-            </div>
-            <div class="knowledge-content">
-                <p><strong>Начало:</strong> "Я готов записать. Что предпочитаете?"</p>
-                <p><strong>Если гость спрашивает "Что вкусно?"</strong></p>
-                <ul style="margin:8px 0 8px 16px;">
-                    <li>❌ НЕ "У нас всё вкусно" — звучит как отмазка.</li>
-                    <li>✅ "Сегодня гости часто берут [конкретное блюдо]. Лично мне нравится [другое блюдо] — [почему]".</li>
-                    <li>✅ Уточнить: "Вы любите мясо, рыбу или что-то лёгкое?" → потом рекомендовать.</li>
-                </ul>
-                <p><strong>Апсейл (увеличение чека):</strong></p>
-                <ul style="margin:8px 0 8px 16px;">
-                    <li>"К стейку отлично подойдёт бокал красного — могу предложить".</li>
-                    <li>"К бургеру наши гренки с айоле — классика. Добавить?"</li>
-                    <li>"Хотите соус отдельно? У нас цезарь, бешамель, терияки".</li>
-                </ul>
-                <p><strong>Повтор заказа:</strong> Перед уходом кратко перечислить: "Итак: салат Дача, стейк рибай medium rare, бокал каберне. Всё верно?"</p>
-                <p><strong>Время приготовления:</strong> "Салат — 10 минут, стейк — 20 минут. Всего около 25-30 минут".</p>
-                <div class="tip-box" style="margin-top:12px; background:rgba(251,191,36,0.1); border-left:3px solid var(--status-yellow); padding:10px 12px; border-radius:0 8px 8px 0;">
-                    💡 <strong>Запрещённые фразы:</strong> "Я не знаю" → "Сейчас уточню для вас". "Я вас услышал" → "Понял, отлично". "Отличный выбор" → лучше промолчать или сказать конкретно почему хороший выбор.
-                </div>
-            </div>
-            <div class="admin-controls" style="display:none;">
-                <button class="admin-btn" data-action="edit-kn">✏️ Редактировать</button>
-                <button class="admin-btn delete chef-only" data-action="delete-kn">🗑️ Удалить</button>
-            </div>
-        </div>
-
-
-        <div class="knowledge-card" data-kn-id="kn_работа_с_жалобами" onclick="toggleKnowledge(this)">
-            <div class="knowledge-header">
-                <div class="knowledge-title">😤 Жалобы и конфликты</div>
-                <div class="knowledge-toggle">▼</div>
-            </div>
-            <div class="knowledge-content">
-                <p><strong>Алгоритм:</strong></p>
-                <ul style="margin:8px 0 8px 16px;">
-                    <li><strong>1. Слушать.</strong> Не перебивать. Кивать. "Понимаю, расскажите".</li>
-                    <li><strong>2. Извиниться.</strong> "Приношу извинения, это недопустимо".</li>
-                    <li><strong>3. Решение.</strong> "Что я могу сделать, чтобы исправить ситуацию?"</li>
-                    <li><strong>4. Действие.</strong> Сделать то, что договорились. + сообщить шефу/менеджеру.</li>
-                    <li><strong>5. Проверка.</strong> Подойти через 5 минут: "Всё ли сейчас хорошо?"</li>
-                </ul>
-                <p><strong>Типичные ситуации:</strong></p>
-                <ul style="margin:8px 0 8px 16px;">
-                    <li><strong>Долго готовят:</strong> "Прошу прощения за ожидание. Блюдо почти готово — ещё 5 минут. Принести закуску/напиток на дом?"</li>
-                    <li><strong>Холодное блюдо:</strong> "Приношу извинения. Переготовим сразу же. Или могу предложить другое блюдо?"</li>
-                    <li><strong>Недовес/пересол:</strong> "Понял. Сейчас уточню у кухни и решим вопрос. Что предпочитаете: переделать или убрать с чека?"</li>
-                    <li><strong>Гость пьян/агрессивен:</strong> Не спорить. Позвать менеджера. Не угрожать. Спокойно: "Я сейчас позову управляющего, он решит вопрос".</li>
-                </ul>
-                <div class="tip-box" style="margin-top:12px; background:rgba(251,191,36,0.1); border-left:3px solid var(--status-yellow); padding:10px 12px; border-radius:0 8px 8px 0;">
-                    💡 <strong>Золотое правило:</strong> Гость не всегда прав, но он всегда гость. Даже если жалоба необоснованна — извиниться и предложить компенсацию. Репутация дороже одного блюда.
-                </div>
-            </div>
-            <div class="admin-controls" style="display:none;">
-                <button class="admin-btn" data-action="edit-kn">✏️ Редактировать</button>
-                <button class="admin-btn delete chef-only" data-action="delete-kn">🗑️ Удалить</button>
-            </div>
-        </div>
-
-
-        <div class="knowledge-card" data-kn-id="kn_подача_и_контроль" onclick="toggleKnowledge(this)">
-            <div class="knowledge-header">
-                <div class="knowledge-title">🍽️ Подача и контроль стола</div>
-                <div class="knowledge-toggle">▼</div>
-            </div>
-            <div class="knowledge-content">
-                <p><strong>Подача:</strong></p>
-                <ul style="margin:8px 0 8px 16px;">
-                    <li>Подавать с правой стороны гостя.</li>
-                    <li>Горячие тарелки — предупредить: "Осторожно, тарелка горячая".</li>
-                    <li>Назвать блюдо: "Ваш стейк рибай, medium rare".</li>
-                    <li>Соус — спрашивать: "Соус отдельно или полить?"</li>
-                </ul>
-                <p><strong>Контроль через 2-3 минуты:</strong></p>
-                <ul style="margin:8px 0 8px 16px;">
-                    <li>"Всё ли вас устраивает?" — не "Всё нормально?" (нормально = средне).</li>
-                    <li>"Как вам блюдо?" — если гость колеблется, спросить конкретнее: "Мясо по прожарке устраивает?"</li>
-                </ul>
-                <p><strong>Уборка:</strong></p>
-                <ul style="margin:8px 0 8px 16px;">
-                    <li>Не убирать, пока гость явно не закончил (не отодвинул тарелку).</li>
-                    <li>Уточнить: "Могу убрать?" или "Принести десертное меню?"</li>
-                    <li>Пустые стаканы/бутылки — убирать сразу.</li>
-                </ul>
-                <p><strong>Допродажи:</strong></p>
-                <ul style="margin:8px 0 8px 16px;">
-                    <li>"К основному блюду могу предложить вино/пиво/сок".</li>
-                    <li>После основного: "Желаете посмотреть десертное меню?"</li>
-                    <li>"Кофе или чай? У нас свежемолотый кофе".</li>
-                </ul>
-                <div class="tip-box" style="margin-top:12px; background:rgba(251,191,36,0.1); border-left:3px solid var(--status-yellow); padding:10px 12px; border-radius:0 8px 8px 0;">
-                    💡 <strong>Сигналы что гость закончил:</strong> отодвинул тарелку, положил приборы на тарелку, откинулся на спинку стула. Не спрашивать "Вы закончили?" — это торопит. Лучше: "Принести десертное меню?"
-                </div>
-            </div>
-            <div class="admin-controls" style="display:none;">
-                <button class="admin-btn" data-action="edit-kn">✏️ Редактировать</button>
-                <button class="admin-btn delete chef-only" data-action="delete-kn">🗑️ Удалить</button>
-            </div>
-        </div>
-
-
-        <div class="knowledge-card" data-kn-id="kn_счёт_и_прощание" onclick="toggleKnowledge(this)">
-            <div class="knowledge-header">
-                <div class="knowledge-title">💰 Счёт и прощание</div>
-                <div class="knowledge-toggle">▼</div>
-            </div>
-            <div class="knowledge-content">
-                <p><strong>Подача счёта:</strong></p>
-                <ul style="margin:8px 0 8px 16px;">
-                    <li>Принести по первому намёку: "Можно счёт?" / жест с рукой.</li>
-                    <li>Не спрашивать "Вам счёт или ещё посидите?" — это давит.</li>
-                    <li>"Ваш счёт. Принимаете карту или наличные?"</li>
-                    <li>Если компания — уточнить: "Вам один счёт или раздельно?"</li>
-                </ul>
-                <p><strong>Оплата:</strong></p>
-                <ul style="margin:8px 0 8px 16px;">
-                    <li>Если гость платит картой — принести терминал. Не уходить с картой.</li>
-                    <li>Если наличные — сдачу принести на блюдце/в папке.</li>
-                    <li>Чаевые — не считать при госте. Не требовать.</li>
-                </ul>
-                <p><strong>Прощание:</strong></p>
-                <ul style="margin:8px 0 8px 16px;">
-                    <li>"Спасибо, что были с нами. Ждём вас снова!"</li>
-                    <li>"Хорошего вечера!" / "Доброй ночи!"</li>
-                    <li>Помочь с одеждой. Проводить до двери.</li>
-                </ul>
-                <p><strong>После ухода:</strong></p>
-                <ul style="margin:8px 0 8px 16px;">
-                    <li>Убрать стол в течение 2 минут.</li>
-                    <li>Проверить не забыл ли гость телефон/зонт/куртку.</li>
-                </ul>
-                <div class="tip-box" style="margin-top:12px; background:rgba(251,191,36,0.1); border-left:3px solid var(--status-yellow); padding:10px 12px; border-radius:0 8px 8px 0;">
-                    💡 <strong>Последнее впечатление — самое сильное.</strong> Даже если всё было идеально, но гость ушёл без улыбки и прощания — он запомнит это. Проводить до двери — стандарт.
-                </div>
-            </div>
-            <div class="admin-controls" style="display:none;">
-                <button class="admin-btn" data-action="edit-kn">✏️ Редактировать</button>
-                <button class="admin-btn delete chef-only" data-action="delete-kn">🗑️ Удалить</button>
-            </div>
-        </div>
-
-     <div class="knowledge-card" data-kn-id="kn__карта_лояльности" onclick="toggleKnowledge(this)">
-            <div class="knowledge-header">
-                <div class="knowledge-title">💳 Карта лояльности</div>
-                <div class="knowledge-toggle">▼</div>
-            </div>
-            <div class="knowledge-content">
-                <p><strong>После принятия заказа</strong> — сразу спрашиваем у гостей, есть ли у них наша карта лояльности.</p>
-                <p>Если её нет — предлагаем оформить по QR-коду, указанному на тейблах.</p>
-                <div class="tip-box" style="background:rgba(239,68,68,0.1); border-left:3px solid #ef4444;">
-                    ⚠️ <strong>Важно:</strong> Карта начинает действовать через <span class="highlight">30 минут</span> после оформления. Предлагайте оформить её <strong>сразу</strong>, а не в конце визита!
-                </div>
-
-                <h4>Приветственные бонусы</h4>
-                <ul>
-                    <li>После <span class="highlight">первого посещения</span> начисляются <strong>200 подарочных бонусов</strong></li>
-                    <li>Действуют <strong>1 неделю</strong></li>
-                    <li>Затем — кэшбэк <span class="highlight">5%</span> от суммы покупки</li>
-                </ul>
-
-                <h4>Уровни программы</h4>
-                <div class="pairing-box">
-                    🤝 <strong>«Приятель»</strong><br>
-                    Сумма покупок: 0 — 150 000 ₽<br>
-                    Кэшбэк: <span class="highlight">5% бонусами</span><br>
-                    Списание: до <strong>30%</strong> от чека
-                </div>
-                <div class="pairing-box">
-                    🤜🤛 <strong>«Дружище»</strong><br>
-                    Сумма покупок: 150 000 — 300 000 ₽<br>
-                    Кэшбэк: <span class="highlight">6% бонусами</span><br>
-                    Списание: до <strong>30%</strong> от чека
-                </div>
-                <div class="pairing-box">
-                    ❤️ <strong>«Лучший друг»</strong><br>
-                    Сумма покупок: от 300 000 ₽<br>
-                    Кэшбэк: <span class="highlight">7% бонусами</span><br>
-                    Списание: до <strong>50%</strong> от чека
-                </div>
-
-                <h4>Важно знать</h4>
-                <ul>
-                    <li>1 бонус = <span class="highlight">1 рубль</span></li>
-                    <li>Оплатить можно от <strong>30 до 50%</strong> суммы чека (зависит от уровня)</li>
-                    <li>Списать бонусы на <strong>бизнес-ланчи нельзя</strong>, но начисляются они в обычном порядке</li>
-                </ul>
-
-                <div class="tip-box" style="margin-top:12px; background:rgba(52,211,153,0.1); border-left:3px solid var(--status-green);">
-                    💡 <strong>Когда гость просит счёт:</strong><br>
-                    Просим отсканировать QR-код и уточняем: <em>«Списываем бонусы или оставляем?»</em>
-                </div>
-            </div>
-            <div class="admin-controls" style="display:none;">
-                <button class="admin-btn" data-action="edit-kn">✏️ Редактировать</button>
-                <button class="admin-btn delete chef-only" data-action="delete-kn">🗑️ Удалить</button>
-            </div>
-        </div>
-        
+    <div class="knowledge-card" data-kn-id="ref_ryba" onclick="toggleKnowledge(this)">
+      <div class="knowledge-header"><div class="knowledge-title">🐟 Рыба и морепродукты</div><div class="knowledge-toggle">▼</div></div>
+      <div class="knowledge-content">
+        <h4>Стейк лосося (Сёмга)</h4>
+        <ul><li>Филе с кожей — <span class="highlight">кожа хрустит, мясо нежное</span>.</li><li>Богата Омега-3. Подаётся с лимоном.</li><li>Вес: 198г | Время: 15-20 мин.</li></ul>
+        <div class="pairing-box">🥂 <strong>Пейринг:</strong> Совиньон Блан, Шардоне, Пино Гриджо.</div>
+        <h4>Тунец (стейк)</h4>
+        <ul><li>Мясо плотное, цвет тёмно-красный.</li><li>Подаётся с белой киноа и сливочным соусом.</li><li>Вес: 361г | Время: 15-20 мин. Прожарка — Rare/Medium Rare.</li></ul>
+        <h4>Креветки</h4>
+        <ul><li><span class="highlight">Тигровые 16/20</span> — крупные, 16-20 шт на фунт.</li><li>Аллерген: морепродукты.</li></ul>
+      </div>
+    </div>
   </main>
+  <main class="content trainer-section" id="trainerContent">
+    <div style="display:flex; gap:10px; margin-bottom: 20px;">
+      <button class="filter-btn active" id="btnModeFlash" onclick="switchTrainerMode('flash')" style="flex:1;">🃏 Карточки</button>
+      <button class="filter-btn" id="btnModeQuiz" onclick="startQuiz()" style="flex:1;">🧠 Тест</button>
+    </div>
 
-  <nav class="bottom-nav">
+    <div id="trainerFlashMode" style="text-align:center;">
+      <div id="trainerCard" style="background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 16px; padding: 30px 20px; min-height: 250px; display: flex; flex-direction: column; justify-content: center; margin-bottom: 20px;">
+        <div style="font-size: 48px; margin-bottom: 16px;" id="trainerIcon">🍽</div>
+        <h2 style="font-size: 20px; color: var(--text-primary); margin-bottom: 10px;" id="trainerTitle">Загрузка...</h2>
+        <p style="font-size: 14px; color: var(--text-muted);" id="trainerSubtitle">Нажмите кнопку, чтобы начать</p>
+        <div id="trainerAnswer" style="display: none; margin-top: 20px; text-align: left; background: var(--bg-secondary); padding: 16px; border-radius: 12px;">
+          <div style="font-size: 11px; color: var(--accent-primary); text-transform: uppercase; margin-bottom: 6px; font-weight: 600;">Состав:</div>
+          <div style="font-size: 14px; color: var(--text-secondary); margin-bottom: 16px;" id="trainerIngredients"></div>
+          <div style="font-size: 11px; color: var(--accent-primary); text-transform: uppercase; margin-bottom: 6px; font-weight: 600;">Аллергены:</div>
+          <div style="font-size: 14px; color: var(--text-secondary);" id="trainerAllergens"></div>
+        </div>
+      </div>
+      <button class="login-btn" id="trainerBtn" onclick="nextTrainerCard()" style="width: 100%; max-width: 300px; margin: 0 auto;">Показать ответ</button>
+    </div>
+
+    <div id="trainerQuizMode" style="display:none; background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 16px; padding: 20px;">
+      <div id="quizHeader" style="display:flex; justify-content:space-between; margin-bottom:15px; font-size:12px; color:var(--text-muted); font-weight:600;">
+        <span id="quizProgress">Вопрос 1/10</span>
+        <span id="quizScore">Правильно: 0</span>
+      </div>
+      <h3 id="quizQuestionText" style="font-size: 16px; margin-bottom: 20px; line-height: 1.4; color: var(--text-primary);">Текст вопроса...</h3>
+      <div id="quizOptions" style="display:flex; flex-direction:column; gap:10px;"></div>
+      <button class="login-btn" id="quizNextBtn" style="display:none; margin-top:20px; width:100%;" onclick="nextQuizQuestion()">Следующий вопрос</button>
+    </div>
+
+    <div id="trainerResultMode" style="display:none; text-align:center; background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 16px; padding: 30px 20px;">
+      <div style="font-size: 48px; margin-bottom: 16px;">🏆</div>
+      <h2 style="font-size: 22px; margin-bottom: 10px;">Тест завершен!</h2>
+      <p style="font-size: 16px; margin-bottom: 20px;">Твой результат: <strong id="finalScore" style="color: var(--accent-primary); font-size: 24px;">0/10</strong></p>
+      <p id="finalMessage" style="font-size: 14px; color: var(--text-secondary); margin-bottom: 20px;"></p>
+      <button class="login-btn" onclick="startQuiz()" style="width: 100%; margin-bottom: 10px;">Пройти ещё раз</button>
+      <button class="admin-btn" onclick="switchTrainerMode('flash')" style="width: 100%;">Вернуться к карточкам</button>
+    </div>
+  </main> 
+<nav class="bottom-nav">
     <button class="nav-btn active" id="navMenu" onclick="showMenu()"><span class="nav-icon">📋</span><span>Меню</span></button>
-    <button class="nav-btn" id="navSearch" onclick="focusSearch()"><span class="nav-icon">🔍</span><span>Поиск</span></button>
+    <button class="nav-btn" id="navKnowledge" onclick="showKnowledge()"><span class="nav-icon">🎓</span><span>Обучение</span></button>
     <button class="nav-btn" id="navQA" onclick="showQA()"><span class="nav-icon">❓</span><span>Вопросы</span></button>
-    <button class="nav-btn" id="navKnowledge" onclick="showKnowledge()"><span class="nav-icon">📚</span><span>Знания</span></button>
+    <button class="nav-btn" id="navTrainer" onclick="showTrainer()"><span class="nav-icon">🎯</span><span>Тренажёр</span></button>
     <button class="nav-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="nav-icon">⬆️</span><span>Наверх</span></button>
   </nav>
 </div>
@@ -1447,6 +1197,7 @@ function loadMenuFromFirebase() {
         if (data[id].photo !== undefined) dish.photo = data[id].photo;
         if (data[id].allergens !== undefined) dish.allergens = data[id].allergens;
         if (data[id].vegetarian !== undefined) dish.vegetarian = data[id].vegetarian;
+  loadBoardFromFirebase();
       }
     }
     renderMenu();
@@ -1551,7 +1302,7 @@ function syncStaticQA() {
 
 function loadKnowledgeFromFirebase() {
   if (!db) return;
-  db.ref('knowledge_v6').once('value').then(function(snapshot) {
+  db.ref('knowledge_v7').once('value').then(function(snapshot) {
     var data = snapshot.val();
     var container = document.getElementById('knowledgeContent');
     if (!container) return;
@@ -1577,7 +1328,7 @@ function loadKnowledgeFromFirebase() {
     // If new static items found, add them to Firebase and reload
     if (Object.keys(newStaticItems).length > 0) {
       console.log('Found', Object.keys(newStaticItems).length, 'new static knowledge cards, adding to Firebase...');
-      db.ref('knowledge_v6').update(newStaticItems).then(function() {
+      db.ref('knowledge_v7').update(newStaticItems).then(function() {
         console.log('New knowledge cards synced to Firebase');
         // Merge new items into data and rebuild
         for (var id in newStaticItems) { if (newStaticItems.hasOwnProperty(id)) data[id] = newStaticItems[id]; }
@@ -1643,7 +1394,7 @@ function syncStaticKnowledge() {
     }
   }
   if (Object.keys(updates).length > 0) {
-    db.ref('knowledge_v6').update(updates).then(function() {
+    db.ref('knowledge_v7').update(updates).then(function() {
       console.log('Static Knowledge synced to Firebase:', Object.keys(updates).length);
     }).catch(function(e) { console.error('Knowledge sync error:', e); });
   }
@@ -2219,7 +1970,7 @@ function doLogin() {
     if (pass !== PINS[selectedRole]) { errorEl.textContent = 'Неверный PIN'; return; }
     currentUser = { role: selectedRole, name: selectedRole === 'chef' ? 'Шеф' : 'Админ' };
   }
-  try { localStorage.setItem('fetbook-user', JSON.stringify(currentUser)); } catch(e) {}
+  try { localStorage.setItem('waiterbook-user', JSON.stringify(currentUser)); } catch(e) {}
   document.getElementById('loginScreen').classList.add('hidden');
   document.getElementById('mainApp').style.display = 'block';
   updateUserBadge();
@@ -2231,6 +1982,7 @@ function doLogin() {
     loadMenuFromFirebase();
     loadQAFromFirebase();
     loadKnowledgeFromFirebase();
+    loadBoardFromFirebase();
   } catch(e) {
     console.error('Post-login error:', e);
   }
@@ -2238,7 +1990,7 @@ function doLogin() {
 
 function logout() {
   currentUser = null;
-  try { localStorage.removeItem('fetbook-user'); } catch(e) {}
+  try { localStorage.removeItem('waiterbook-user'); } catch(e) {}
   document.getElementById('loginScreen').classList.remove('hidden');
   document.getElementById('mainApp').style.display = 'none';
   document.getElementById('passwordInput').value = '';
@@ -2273,6 +2025,8 @@ function applyRolePermissions() {
   if (addDishContainer) addDishContainer.style.display = isStaff ? 'block' : 'none';
   if (addQABtn) addQABtn.style.display = isStaff ? 'inline-block' : 'none';
   if (addKnowledgeBtn) addKnowledgeBtn.style.display = isStaff ? 'inline-block' : 'none';
+  var addAnnounceBtn = document.getElementById('addAnnounceBtn');
+  if (addAnnounceBtn) addAnnounceBtn.style.display = isStaff ? 'inline-block' : 'none';
   var roleLabel = isChef ? ' | Шеф' : isAdmin ? ' | Админ' : ' | Официант';
   var vt = document.getElementById('versionText');
   if (vt) vt.textContent = menuData.length + ' позиций | Знания | Вопросы' + roleLabel;
@@ -2280,7 +2034,7 @@ function applyRolePermissions() {
 
 function checkAutoLogin() {
   try {
-    var saved = localStorage.getItem('fetbook-user');
+    var saved = localStorage.getItem('waiterbook-user');
     if (saved) {
       currentUser = JSON.parse(saved);
       document.getElementById('loginScreen').classList.add('hidden');
@@ -2337,7 +2091,7 @@ function renderMenu() {
       html += '        <span class="meta-item">ТК №' + dish.id + '</span>';
       html += '      </div></div></div>';
       html += '  <div class="dish-details">';
-      html += '    <div class="section-title">Описание для гостя</div>';
+      html += '    <div class="section-title">Что сказать гостю</div>';
       html += '    <div class="description-text">' + dish.description + '</div>';
       html += '    <div class="section-title">Ключевые ингредиенты</div>';
       html += '    <div class="ingredients-short">' + dish.ingredients + '</div>';
@@ -2532,8 +2286,8 @@ document.getElementById('knowledgeContent').addEventListener('click', function(e
 
 // ==================== THEME ====================
 const themes = ['theme-dark', 'theme-light'];
-const themeNames = ['Изумруд', 'Светлая'];
-const themeIcons = ['🌿', '☀️'];
+const themeNames = ['Тёмная', 'Светлая'];
+const themeIcons = ['🌙', '☀️'];
 let currentThemeIndex = 0;
 
 function applyTheme(index) {
@@ -2542,12 +2296,12 @@ function applyTheme(index) {
   if (themes[index]) body.classList.add(themes[index]);
   document.getElementById('themeIcon').textContent = themeIcons[index];
   document.getElementById('themeLabel').textContent = themeNames[index];
-  try { localStorage.setItem('fetbook-theme', themes[index]); } catch(e) {}
+  try { localStorage.setItem('waiterbook-theme', themes[index]); } catch(e) {}
 }
 function nextTheme() { currentThemeIndex = (currentThemeIndex + 1) % themes.length; applyTheme(currentThemeIndex); }
 function initTheme() {
   try {
-    var saved = localStorage.getItem('fetbook-theme');
+    var saved = localStorage.getItem('waiterbook-theme');
     if (saved) {
       var idx = themes.indexOf(saved);
       if (idx >= 0) { currentThemeIndex = idx; applyTheme(idx); }
@@ -2583,7 +2337,22 @@ function showMenu() {
   document.getElementById('searchContainer').style.display = 'block';
   document.getElementById('categoryFilters').style.display = 'flex';
   document.getElementById('allergenFilters').style.display = 'flex';
-  if (expandedCard) { expandedCard.classList.remove('expanded'); expandedCard = null; }
+  if (expandedCard) { expandedCard.classList.remove('expanded'); expandedCard = null; document.getElementById('trainerContent').classList.remove('active');
+document.getElementById('navTrainer').classList.remove('active');}
+}
+function showTrainer() {
+  document.getElementById('menuContent').style.display = 'none';
+  document.getElementById('qaContent').classList.remove('active');
+  document.getElementById('knowledgeContent').classList.remove('active');
+  document.getElementById('trainerContent').classList.add('active');
+  document.getElementById('navMenu').classList.remove('active');
+  document.getElementById('navQA').classList.remove('active');
+  document.getElementById('navKnowledge').classList.remove('active');
+  document.getElementById('navTrainer').classList.add('active');
+  document.getElementById('searchContainer').style.display = 'none';
+  document.getElementById('categoryFilters').style.display = 'none';
+  document.getElementById('allergenFilters').style.display = 'none';
+  if (expandedCard) { expandedCard.classList.remove('expanded'); expandedCard = null;   if (typeof initTrainer === 'function') initTrainer(); }
 }
 function showQA() {
   document.getElementById('menuContent').style.display = 'none';
@@ -2595,7 +2364,8 @@ function showQA() {
   document.getElementById('searchContainer').style.display = 'none';
   document.getElementById('categoryFilters').style.display = 'none';
   document.getElementById('allergenFilters').style.display = 'none';
-  if (expandedCard) { expandedCard.classList.remove('expanded'); expandedCard = null; }
+  if (expandedCard) { expandedCard.classList.remove('expanded'); expandedCard = null; document.getElementById('trainerContent').classList.remove('active');
+document.getElementById('navTrainer').classList.remove('active');}
 }
 function showKnowledge() {
   document.getElementById('menuContent').style.display = 'none';
@@ -2607,7 +2377,8 @@ function showKnowledge() {
   document.getElementById('searchContainer').style.display = 'none';
   document.getElementById('categoryFilters').style.display = 'none';
   document.getElementById('allergenFilters').style.display = 'none';
-  if (expandedCard) { expandedCard.classList.remove('expanded'); expandedCard = null; }
+  if (expandedCard) { expandedCard.classList.remove('expanded'); expandedCard = null; document.getElementById('trainerContent').classList.remove('active');
+document.getElementById('navTrainer').classList.remove('active');аа}
 }
 function focusSearch() { showMenu(); document.getElementById('searchBox').focus(); }
 
@@ -2789,7 +2560,7 @@ function addNewKnowledge() {
     container.appendChild(newCard);
     applyRolePermissions();
     if (db) {
-      db.ref('knowledge_v6/' + knId).set({ title: values.title, content: values.content || '' });
+      db.ref('knowledge_v7/' + knId).set({ title: values.title, content: values.content || '' });
     }
     alert('Знание добавлено');
   });
@@ -3020,7 +2791,7 @@ function editKnowledge(btn) {
     if (db && knId) {
       var updateData = { title: values.title || currentT, content: values.content || currentC };
       if (values.photos !== undefined) updateData.photos = values.photos;
-      db.ref('knowledge_v6/' + knId).update(updateData);
+      db.ref('knowledge_v7/' + knId).update(updateData);
     }
   });
 }
@@ -3031,7 +2802,7 @@ function deleteKnowledge(btn) {
   if (!card) return;
   var knId = card.getAttribute('data-kn-id');
   if (db && knId) {
-    db.ref('knowledge_v6/' + knId).remove()
+    db.ref('knowledge_v7/' + knId).remove()
       .then(function() { console.log('Knowledge удалён из Firebase:', knId); })
       .catch(function(e) { console.error('Ошибка удаления Knowledge:', e); });
   }
@@ -3043,6 +2814,303 @@ function escapeHtml(text) {
   div.textContent = text;
   return div.innerHTML;
 }
+// ==================== ТРЕНАЖЁР ====================
+let currentTrainerDish = null;
+let isAnswerShown = false;
+
+function initTrainer() {
+  if (!currentTrainerDish) {
+    loadNewTrainerDish();
+  }
+}
+
+function loadNewTrainerDish() {
+  isAnswerShown = false;
+  var btn = document.getElementById('trainerBtn');
+  var answerDiv = document.getElementById('trainerAnswer');
+  var subtitle = document.getElementById('trainerSubtitle');
+
+  if(btn) btn.textContent = 'Показать ответ';
+  if(answerDiv) answerDiv.style.display = 'none';
+  if(subtitle) {
+    subtitle.style.display = 'block';
+    subtitle.textContent = 'Вспомните состав и аллергены...';
+  }
+
+  var randomIndex = Math.floor(Math.random() * menuData.length);
+  currentTrainerDish = menuData[randomIndex];
+
+  document.getElementById('trainerIcon').textContent = currentTrainerDish.icon || '🍽';
+  document.getElementById('trainerTitle').textContent = currentTrainerDish.name;
+}
+
+function nextTrainerCard() {
+  if (!currentTrainerDish) {
+    loadNewTrainerDish();
+    return;
+  }
+
+  var btn = document.getElementById('trainerBtn');
+  var answerDiv = document.getElementById('trainerAnswer');
+  var subtitle = document.getElementById('trainerSubtitle');
+
+  if (isAnswerShown) {
+    loadNewTrainerDish();
+  } else {
+    isAnswerShown = true;
+    if(btn) btn.textContent = 'Следующее блюдо';
+    if(subtitle) subtitle.style.display = 'none';
+    if(answerDiv) answerDiv.style.display = 'block';
+
+    document.getElementById('trainerIngredients').textContent = currentTrainerDish.ingredients || 'Не указан';
+    
+    var allergenMap = { 'глютен':'🌾 Глютен', 'лактоза':'🥛 Лактоза', 'орехи':'🥜 Орехи', 'морепродукты':'🦐 Морепродукты', 'острое':'🌶️ Острое', 'яйца':'🥚 Яйца', 'соя':'🫘 Соя', 'мед':'🍯 Мёд', 'цитрусовые':'🍋 Цитрусовые', 'свекла':'🔴 Свёкла' };
+    var allergensText = 'Нет';
+    if (currentTrainerDish.allergens && currentTrainerDish.allergens.length > 0) {
+      allergensText = currentTrainerDish.allergens.map(function(a) { return allergenMap[a] || a; }).join(', ');
+    }
+    document.getElementById('trainerAllergens').textContent = allergensText;
+  }
+}
+// ==================== ДОСКА СМЕНЫ ====================
+function loadBoardFromFirebase() {
+  if (!db) return;
+  
+  // ЗАГРУЖАЕМ ОБЪЯВЛЕНИЯ
+  db.ref('announcements').on('value', function(snapshot) {
+    var data = snapshot.val();
+    var list = document.getElementById('announcementsList');
+    if (!list) return;
+    
+    if (!data) {
+      list.innerHTML = '<div style="color: var(--text-muted); font-style: italic;">Нет активных объявлений</div>';
+      return;
+    }
+    
+    var html = '';
+    var now = Date.now();
+    var threeDays = 3 * 24 * 60 * 60 * 1000;
+    for (var id in data) {
+      if (data[id].active === false) continue;
+      if (data[id].created && (now - data[id].created > threeDays)) {
+        db.ref('announcements/' + id).remove();
+        continue;
+      }
+      var deleteBtn = '';
+      if (currentUser && (currentUser.role === 'chef' || currentUser.role === 'admin')) {
+        deleteBtn = '<span onclick="event.stopPropagation(); db.ref(\'announcements/' + id + '\').remove();" style="color: var(--status-red); cursor: pointer; margin-left: 8px; font-weight: bold;" title="Удалить">✕</span>';
+      }
+      html += '<div style="margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start;">' +
+              '<div><strong style="color: var(--accent-primary); font-size: 12px;">' + escapeHtml(data[id].from) + ':</strong><br>' + escapeHtml(data[id].text) + '</div>' + deleteBtn + '</div>';
+    }
+    list.innerHTML = html || '<div style="color: var(--text-muted); font-style: italic;">Нет активных объявлений</div>';
+  });
+
+  // ЗАГРУЖАЕМ ПЕРЕДАЧУ СМЕНЫ (ПОСЛЕДНЮЮ)
+  db.ref('handover').limitToLast(1).on('value', function(snapshot) {
+    var data = snapshot.val();
+    var wrap = document.getElementById('handoverList');
+    var txt = document.getElementById('handoverText');
+    if (!wrap || !txt) return;
+    
+    if (!data) {
+      wrap.style.display = 'block';
+      return;
+    }
+    
+    var now = Date.now();
+    var oneDay = 24 * 60 * 60 * 1000;
+    for (var id in data) {
+      if (data[id].created && (now - data[id].created > oneDay)) {
+        db.ref('handover/' + id).remove();
+        wrap.style.display = 'block';
+        return;
+      }
+      var deleteBtn = '';
+      if (currentUser && (currentUser.role === 'chef' || currentUser.role === 'admin')) {
+        deleteBtn = '<span onclick="event.stopPropagation(); db.ref(\'handover/' + id + '\').remove();" style="color: var(--status-red); cursor: pointer; margin-left: 8px; font-weight: bold;" title="Удалить">✕</span>';
+      }
+      wrap.style.display = 'block';
+      txt.innerHTML = '<div style="display:flex; justify-content:space-between;"><div><strong>' + escapeHtml(data[id].from) + ':</strong> ' + escapeHtml(data[id].text) + '</div>' + deleteBtn + '</div>';
+    }
+  });
+}
+
+function addNewAnnouncement() {
+  openModal('Новое объявление', [
+    { id: 'text', label: 'Текст объявления', placeholder: 'Например: Сегодня стоп на Том-Ям!', type: 'textarea' }
+  ], function(values) {
+    if (!values.text) return;
+    if (db) {
+      db.ref('announcements').push({
+        from: currentUser.name || 'Шеф',
+        text: values.text,
+        created: Date.now(),
+        active: true
+      });
+      alert('Объявление опубликовано!');
+    }
+  });
+}
+function addNewHandover() {
+  openModal('Передать смену', [
+    { id: 'text', label: 'Что важно знать следующей смене?', placeholder: 'Например: Стол 5 — постоянник, любит без соли. Бронь на 19:00 на 6 человек.', type: 'textarea' }
+  ], function(values) {
+    if (!values.text) return;
+    if (db) {
+      db.ref('handover').push({
+        from: currentUser.name || 'Смена',
+        text: values.text,
+        created: Date.now()
+      }).then(function() {
+        alert('Смена сдана! Запись появилась на доске.');
+      });
+    }
+  });
+}
+// ==================== ТЕСТ (QUIZ) ====================
+const quizPool = [
+  { q: "В каком блюде есть глютен (сухарики)?", options: ["Салат Дача", "Салат Цезарь", "Стейк Рибай", "Уха"], correct: 1 },
+  { q: "Какая стандартная прожарка у стейка Рибай?", options: ["Well Done", "Rare", "Medium Rare - Medium", "Medium Well"], correct: 2 },
+  { q: "Через сколько минут после оформления начинает действовать карта лояльности?", options: ["Сразу", "Через 10 минут", "Через 30 минут", "На следующий день"], correct: 2 },
+  { q: "Какой уровень карты лояльности дает кэшбэк 7%?", options: ["Приятель", "Дружище", "Лучший друг", "Босс"], correct: 2 },
+  { q: "Что нужно сделать, если гость просит блюдо без лактозы?", options: ["Сказать, что такого нет", "Уточнить, что именно исключаем, и предупредить кухню", "Просто убрать сыр", "Предложить другое блюдо"], correct: 1 },
+  { q: "Сколько времени нужно подойти к гостю первый раз после посадки?", options: ["1-2 минуты", "3-5 минут", "10 минут", "Когда позовет"], correct: 1 },
+  { q: "Из какой части говядины делают Филе Миньон?", options: ["Толстый край", "Тонкий край", "Вырезка", "Диафрагма"], correct: 2 },
+  { q: "Что означает прожарка Medium Well?", options: ["С кровью", "Почти прожаренная (слегка розовый центр)", "Средняя", "Полностью прожаренная"], correct: 1 },
+  { q: "Если блюдо закончилось, что должен сказать официант?", options: ["У нас это кончилось", "Извините, всё разобрали", "Предложить альтернативу той же категории", "Ничего не говорить"], correct: 2 },
+  { q: "Какое вино идеально подходит к Стейку Рибай?", options: ["Совиньон Блан", "Каберне Совиньон", "Пино Гриджо", "Шампанское"], correct: 1 }
+];
+
+let currentQuiz = [];
+let quizIndex = 0;
+let quizScore = 0;
+
+function switchTrainerMode(mode) {
+  document.getElementById('trainerFlashMode').style.display = mode === 'flash' ? 'block' : 'none';
+  document.getElementById('trainerQuizMode').style.display = mode === 'quiz' ? 'block' : 'none';
+  document.getElementById('trainerResultMode').style.display = 'none';
+  document.getElementById('btnModeFlash').classList.toggle('active', mode === 'flash');
+  document.getElementById('btnModeQuiz').classList.toggle('active', mode === 'quiz');
+  if (mode === 'flash') initTrainer();
+}
+
+function startQuiz() {
+  switchTrainerMode('quiz');
+  document.getElementById('trainerQuizMode').style.display = 'block';
+  document.getElementById('trainerResultMode').style.display = 'none';
+  currentQuiz = quizPool.sort(() => 0.5 - Math.random()).slice(0, 10);
+  quizIndex = 0;
+  quizScore = 0;
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  if (quizIndex >= currentQuiz.length) return showQuizResult();
+  var q = currentQuiz[quizIndex];
+  document.getElementById('quizProgress').textContent = 'Вопрос ' + (quizIndex + 1) + '/' + currentQuiz.length;
+  document.getElementById('quizScore').textContent = 'Правильно: ' + quizScore;
+  document.getElementById('quizQuestionText').textContent = q.q;
+  var optionsDiv = document.getElementById('quizOptions');
+  optionsDiv.innerHTML = '';
+  document.getElementById('quizNextBtn').style.display = 'none';
+  var opts = q.options.map((text, i) => ({ text, isCorrect: i === q.correct }));
+  opts.sort(() => 0.5 - Math.random());
+  opts.forEach(opt => {
+    var btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.textContent = opt.text;
+    btn.onclick = function() { checkQuizAnswer(this, opt.isCorrect); };
+    optionsDiv.appendChild(btn);
+  });
+}
+
+function checkQuizAnswer(btn, isCorrect) {
+  var allBtns = document.querySelectorAll('.quiz-option');
+  allBtns.forEach(b => b.disabled = true);
+  if (isCorrect) {
+    btn.classList.add('correct');
+    quizScore++;
+    document.getElementById('quizScore').textContent = 'Правильно: ' + quizScore;
+  } else {
+    btn.classList.add('wrong');
+    var q = currentQuiz[quizIndex];
+    allBtns.forEach(b => { if (b.textContent === q.options[q.correct]) b.classList.add('correct'); });
+  }
+  document.getElementById('quizNextBtn').style.display = 'block';
+}
+
+function nextQuizQuestion() { quizIndex++; renderQuizQuestion(); }
+
+function showQuizResult() {
+  document.getElementById('trainerQuizMode').style.display = 'none';
+  document.getElementById('trainerResultMode').style.display = 'block';
+  document.getElementById('finalScore').textContent = quizScore + '/' + currentQuiz.length;
+  var msg = quizScore === 10 ? 'Идеально!' : quizScore >= 8 ? 'Отличный результат!' : quizScore >= 5 ? 'Неплохо, но стоит повторить.' : 'Нужно повторить материал.';
+  document.getElementById('finalMessage').textContent = msg;
+}
+// ==================== ОНБОРДИНГ ====================
+let currentOnboardStep = 0;
+const onboardSteps = [
+  {
+    icon: "👋",
+    title: "Добро пожаловать в «Дачу»!",
+    text: "Ты — лицо нашего заведения. Гость не видит кухню, он видит тебя. Твоя улыбка и уверенность важнее всего."
+  },
+  {
+    icon: "💡",
+    title: "Главные правила",
+    text: "1. Не знаешь — не гадай, скажи «Сейчас уточню».<br>2. Всегда предупреждай кухню об аллергиях.<br>3. Если гость долго ждет — подойди и успокой."
+  },
+  {
+    icon: "🍽",
+    title: "Топ-5 блюд для старта",
+    text: "Изучи их в первую очередь:<br><br>🥩 Стейк Рибай (Мираторг)<br>🍲 Борщ с салом<br>🍕 Пицца Брянская<br>🦐 Креветки в темпуре<br>🍰 Вареники с вишней"
+  },
+  {
+    icon: "🎯",
+    title: "Проверка знаний",
+    text: "Отлично! Теперь давай проверим, как ты усвоил базовую информацию. Нажми «Далее», чтобы пройти короткий тест в тренажере."
+  }
+];
+
+function startOnboarding() {
+  currentOnboardStep = 0;
+  renderOnboardStep();
+  document.getElementById('onboardModal').classList.add('active');
+}
+
+function closeOnboarding(e) {
+  if (e && e.target !== document.getElementById('onboardModal')) return;
+  document.getElementById('onboardModal').classList.remove('active');
+}
+
+function renderOnboardStep() {
+  var step = onboardSteps[currentOnboardStep];
+  var content = document.getElementById('onboardContent');
+  var btn = document.getElementById('onboardNextBtn');
+
+  content.innerHTML = '<div style="font-size: 48px; margin-bottom: 16px;">' + step.icon + '</div>' +
+                      '<h3 style="font-size: 20px; color: var(--accent-primary); margin-bottom: 12px;">' + step.title + '</h3>' +
+                      '<p style="font-size: 14px; color: var(--text-secondary); line-height: 1.6;">' + step.text + '</p>';
+  
+  if (currentOnboardStep === onboardSteps.length - 1) {
+    btn.textContent = 'Пройти тест';
+  } else {
+    btn.textContent = 'Далее';
+  }
+}
+
+function nextOnboardStep() {
+  currentOnboardStep++;
+  if (currentOnboardStep >= onboardSteps.length) {
+    closeOnboarding();
+    showTrainer(); // Переходим на вкладку тренажера
+    startQuiz();   // Запускаем тест
+  } else {
+    renderOnboardStep();
+  }
+}
 </script>
 
 <!-- Lightbox -->
@@ -3051,5 +3119,17 @@ function escapeHtml(text) {
   <img class="lightbox-img" id="lightboxImg" src="" alt="">
   <div class="lightbox-caption" id="lightboxCaption"></div>
 </div>
+<!-- ОНБОРДИНГ -->
+<div class="modal-overlay" id="onboardModal" onclick="closeOnboarding(event)">
+  <div class="modal" onclick="event.stopPropagation()" style="text-align:center;">
+    <div id="onboardContent" style="min-height: 200px; display: flex; flex-direction: column; justify-content: center;">
+      <!-- Шаги будут здесь -->
+    </div>
+    <div class="modal-btns" style="margin-top: 20px;">
+      <button class="modal-btn secondary" onclick="closeOnboarding()">Закрыть</button>
+      <button class="modal-btn primary" id="onboardNextBtn" onclick="nextOnboardStep()">Далее</button>
+    </div>
+  </div>
+</div>
 </body>
-</html>
+</html>													
