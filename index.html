@@ -2995,16 +2995,112 @@ function switchTrainerMode(mode) {
   if (mode === 'flash') initTrainer();
 }
 
+function generateRandomQuestions(count) {
+  let questions = [];
+  
+  // 1. Базовые вопросы по сервису (берем 4 случайных)
+  const baseQuestions = [
+    { q: "Через сколько минут после оформления начинает действовать карта лояльности?", options: ["Сразу", "Через 10 минут", "Через 30 минут", "На следующий день"], correct: 2 },
+    { q: "Какой уровень карты лояльности дает кэшбэк 7%?", options: ["Приятель", "Дружище", "Лучший друг", "Босс"], correct: 2 },
+    { q: "Что нужно сделать, если гость просит блюдо без лактозы?", options: ["Сказать, что такого нет", "Уточнить, что именно исключаем, и предупредить кухню", "Просто убрать сыр", "Предложить другое блюдо"], correct: 1 },
+    { q: "Сколько времени нужно подойти к гостю первый раз после посадки?", options: ["1-2 минуты", "3-5 минут", "10 минут", "Когда позовет"], correct: 1 },
+    { q: "Если блюдо закончилось, что должен сказать официант?", options: ["У нас это кончилось", "Извините, всё разобрали", "Предложить альтернативу той же категории", "Ничего не говорить"], correct: 2 },
+    { q: "Какое вино идеально подходит к Стейку Рибай?", options: ["Совиньон Блан", "Каберне Совиньон", "Пино Гриджо", "Шампанское"], correct: 1 }
+  ];
+  questions = questions.concat(baseQuestions.sort(() => 0.5 - Math.random()).slice(0, 4));
+
+  // 2. Генерируем вопросы из меню (берем 6 случайных блюд)
+  let menuQuestions = [];
+  let shuffledMenu = [...menuData].sort(() => 0.5 - Math.random());
+  
+  for (let i = 0; i < 6; i++) {
+    let dish = shuffledMenu[i];
+    if (!dish || !dish.name) continue;
+    
+    let type = Math.floor(Math.random() * 3); // 0, 1 или 2
+    
+    // Тип 0: Категория
+    if (type === 0) {
+      let cats = ["Салаты", "Супы", "Горячее", "Мангал", "Пицца", "Паста", "Закуски", "Прайм", "Детское"];
+      let opts = [dish.category];
+      while(opts.length < 4) {
+        let randCat = cats[Math.floor(Math.random() * cats.length)];
+        if (!opts.includes(randCat)) opts.push(randCat);
+      }
+      menuQuestions.push({
+        q: "К какой категории относится блюдо: " + dish.name + "?",
+        options: opts,
+        correct: opts.indexOf(dish.category)
+      });
+    } 
+    // Тип 1: Аллергены
+    else if (type === 1 && dish.allergens && dish.allergens.length > 0) {
+      let correctAllergen = dish.allergens[0];
+      let allAllergens = ["глютен", "лактоза", "орехи", "морепродукты", "острое", "яйца", "соя"];
+      let opts = [correctAllergen];
+      while(opts.length < 4) {
+        let randAl = allAllergens[Math.floor(Math.random() * allAllergens.length)];
+        if (!opts.includes(randAl)) opts.push(randAl);
+      }
+      menuQuestions.push({
+        q: "Какой аллерген есть в блюде: " + dish.name + "?",
+        options: opts,
+        correct: opts.indexOf(correctAllergen)
+      });
+    } 
+    // Тип 2: Ингредиенты (Умная версия)
+    else {
+      let rawIngrs = dish.ingredients.split(',').map(s => s.trim()).filter(s => s);
+      // Убираем из ингредиентов название самого блюда (чтобы не было "суп в супе")
+      let cleanIngrs = rawIngrs.filter(ing => ing.toLowerCase() !== dish.name.toLowerCase() && ing.length > 2);
+      
+      // Если после чистки остались нормальные ингредиенты — делаем вопрос
+      if (cleanIngrs.length > 0) {
+        let correctIngr = cleanIngrs[Math.floor(Math.random() * cleanIngrs.length)]; // Берем случайный, а не первый
+        let fakeIngrs = ["Трюфель", "Сливочное масло", "Курица", "Лосось", "Сыр", "Помидоры", "Бекон", "Чеснок", "Капуста", "Мед", "Орехи"];
+        let opts = [correctIngr];
+        while(opts.length < 4) {
+          let randIng = fakeIngrs[Math.floor(Math.random() * fakeIngrs.length)];
+          if (!opts.includes(randIng)) opts.push(randIng);
+        }
+        menuQuestions.push({
+          q: "Какой ингредиент входит в блюдо: " + dish.name + "?",
+          options: opts,
+          correct: opts.indexOf(correctIngr)
+        });
+      } else {
+        // Если ингредиенты записаны криво (как в супе), делаем вопрос про категорию
+        let cats = ["Салаты", "Супы", "Горячее", "Мангал", "Пицца", "Паста", "Закуски", "Прайм", "Детское"];
+        let opts = [dish.category];
+        while(opts.length < 4) {
+          let randCat = cats[Math.floor(Math.random() * cats.length)];
+          if (!opts.includes(randCat)) opts.push(randCat);
+        }
+        menuQuestions.push({
+          q: "К какой категории относится блюдо: " + dish.name + "?",
+          options: opts,
+          correct: opts.indexOf(dish.category)
+        });
+      }
+    }
+  }
+  
+  // Объединяем и перемешиваем итоговый список
+  let finalQuestions = questions.concat(menuQuestions);
+  return finalQuestions.sort(() => 0.5 - Math.random()).slice(0, count);
+}
 function startQuiz() {
   switchTrainerMode('quiz');
   document.getElementById('trainerQuizMode').style.display = 'block';
   document.getElementById('trainerResultMode').style.display = 'none';
-  currentQuiz = quizPool.sort(() => 0.5 - Math.random()).slice(0, 10);
+  
+  // Генерируем 10 уникальных вопросов
+  currentQuiz = generateRandomQuestions(10);
   quizIndex = 0;
   quizScore = 0;
+  
   renderQuizQuestion();
 }
-
 function renderQuizQuestion() {
   if (quizIndex >= currentQuiz.length) return showQuizResult();
   var q = currentQuiz[quizIndex];
