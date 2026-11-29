@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>TestBook — Дача</title>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+<style>
+/* Базовые стили (как в WaiterBook) */
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+:root {
+  --bg-primary:#0a0908; --bg-secondary:#1c1a18; --bg-card:rgba(28,26,24,0.72);
+  --accent-primary:#c9b896; --accent-secondary:#b8a684; --accent-soft:#d9c9a8;
+  --text-primary:#e8e4df; --text-secondary:#b8b2ab; --text-muted:#9a9590;
+  --border:rgba(201,184,150,0.15); --border-strong:rgba(201,184,150,0.3);
+  --status-green:#7fb069; --status-red:#c75146;
+}
+body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg-primary); color:var(--text-primary); line-height:1.5; min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:20px; }
+.container { width:100%; max-width:500px; margin:0 auto; }
+h1 { font-size:32px; color:var(--accent-primary); letter-spacing:4px; text-align:center; margin-bottom:4px; text-transform:uppercase; }
+.subtitle { text-align:center; font-size:12px; color:var(--text-secondary); margin-bottom:30px; letter-spacing:2px; text-transform:uppercase; }
+
+/* Карточки */
+.card { background:var(--bg-card); border:1.5px solid var(--border); border-radius:16px; padding:24px; margin-bottom:20px; box-shadow:0 4px 16px rgba(0,0,0,0.4); }
+.input-field { width:100%; padding:14px; background:var(--bg-secondary); border:1.5px solid var(--border); border-radius:12px; color:var(--text-primary); font-size:16px; margin-bottom:16px; outline:none; }
+.input-field:focus { border-color:var(--accent-primary); }
+
+/* Кнопки */
+.btn { width:100%; padding:16px; background:linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%); border:none; border-radius:12px; color:#0a0908; font-size:16px; font-weight:700; cursor:pointer; transition:all 0.3s; text-transform:uppercase; letter-spacing:1px; margin-bottom:10px; }
+.btn:hover { transform:translateY(-2px); box-shadow:0 4px 16px rgba(201,184,150,0.3); }
+.btn-secondary { background:var(--bg-secondary); color:var(--text-secondary); border:1.5px solid var(--border); }
+.btn-secondary:hover { border-color:var(--accent-primary); color:var(--accent-primary); }
+
+/* Экран теста */
+.quiz-header { display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); font-weight:600; margin-bottom:15px; }
+.quiz-question { font-size:18px; margin-bottom:20px; line-height:1.4; color:var(--text-primary); }
+.quiz-option { width:100%; padding:14px 16px; background:var(--bg-secondary); border:1.5px solid var(--border); border-radius:12px; color:var(--text-primary); font-size:15px; text-align:left; cursor:pointer; transition:all 0.2s; margin-bottom:10px; }
+.quiz-option:hover:not(:disabled) { border-color:var(--accent-primary); background:var(--bg-card-hover); }
+.quiz-option.correct { background:rgba(127,176,105,0.2) !important; border-color:var(--status-green) !important; color:var(--status-green) !important; }
+.quiz-option.wrong { background:rgba(199,81,70,0.2) !important; border-color:var(--status-red) !important; color:var(--status-red) !important; }
+.quiz-option:disabled { cursor:default; opacity:0.7; }
+
+/* Результат */
+.result-icon { font-size:64px; text-align:center; margin-bottom:20px; }
+.result-score { font-size:28px; font-weight:bold; color:var(--accent-primary); text-align:center; margin-bottom:10px; }
+.result-msg { text-align:center; color:var(--text-secondary); font-size:14px; margin-bottom:20px; }
+
+.hidden { display:none !important; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>TESTBOOK</h1>
+  <div class="subtitle">Проверка знаний</div>
+
+  <!-- ЭКРАН ВХОДА -->
+  <div id="loginScreen" class="card">
+    <h2 style="text-align:center; margin-bottom:20px; font-size:18px;">Как тебя зовут?</h2>
+    <input type="text" id="userName" class="input-field" placeholder="Введи имя (например: Анна)" autocomplete="off">
+    <button class="btn" onclick="login()">Войти</button>
+  </div>
+
+  <!-- ГЛАВНЫЙ ЭКРАН -->
+  <div id="mainScreen" class="hidden">
+    <div class="card" style="text-align:center;">
+      <h2 style="font-size:20px; margin-bottom:10px;">Привет, <span id="displayName" style="color:var(--accent-primary);"></span>!</h2>
+      <p style="font-size:14px; color:var(--text-secondary); margin-bottom:20px;">Выбери режим проверки знаний</p>
+      
+      <button class="btn" onclick="startMode('train')">🎓 Тренировка</button>
+      <p style="font-size:12px; color:var(--text-muted); margin-top:-5px; margin-bottom:15px;">Сразу показываем правильный ответ</p>
+      
+      <button class="btn" onclick="startMode('exam')">📝 Экзамен</button>
+      <p style="font-size:12px; color:var(--text-muted); margin-top:-5px;">20 вопросов. Результат улетит шефу.</p>
+      
+      <button class="btn btn-secondary" style="margin-top:20px;" onclick="logout()">Сменить имя</button>
+    </div>
+  </div>
+
+  <!-- ЭКРАН ТЕСТА -->
+  <div id="quizScreen" class="hidden card">
+    <div class="quiz-header">
+      <span id="quizProgress">Вопрос 1/10</span>
+      <span id="quizScore">Правильно: 0</span>
+    </div>
+    <div class="quiz-question" id="quizQuestion"></div>
+    <div id="quizOptions"></div>
+    <button class="btn hidden" id="nextBtn" style="margin-top:10px;" onclick="nextQuestion()">Далее</button>
+  </div>
+
+  <!-- ЭКРАН РЕЗУЛЬТАТА -->
+  <div id="resultScreen" class="hidden card">
+    <div class="result-icon" id="resultIcon">🏆</div>
+    <div class="result-score" id="resultScore">0/0</div>
+    <div class="result-msg" id="resultMsg"></div>
+    <button class="btn" onclick="showMainScreen()">На главную</button>
+  </div>
+</div>
+
+<script>
+// ==================== FIREBASE ====================
+const firebaseConfig = {
+  apiKey: "AIzaSyD0btkgb0fubdPxRK4CNKkH-uEZWdCwvz8",
+  authDomain: "dacha-waiteros.firebaseapp.com",
+  databaseURL: "https://dacha-waiteros-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "dacha-waiteros",
+  storageBucket: "dacha-waiteros.firebasestorage.app",
+  messagingSenderId: "426670517004",
+  appId: "1:426670517004:web:227223af23eddd3dfc7729"
+};
+let db = null;
+try { firebase.initializeApp(firebaseConfig); db = firebase.database(); } catch(e) { console.log('Firebase error', e); }
+
+// ==================== ДАННЫЕ (ИЗ WAITERBOOK) ====================
+// Для простоты мы используем тот же массив блюд, но в реальном проекте его можно вынести в JSON
+const menuData = [
+  { name: "Салат Дача", category: "Салаты", allergens: ["лактоза"], ingredients: "Микс салатов, Огурцы, Помидоры Черри, Редис, Перец" },
+  { name: "Стейк Рибай", category: "Прайм", allergens: ["лактоза"], ingredients: "Говядина Рибай, Масло сливочное, Чеснок, Розмарин" },
+  { name: "Пицца Брянская", category: "Пицца", allergens: ["глютен", "лактоза"], ingredients: "Тесто, Соус томатный, Сыр, Курица, Бекон" },
+  { name: "Борщ", category: "Супы", allergens: ["лактоза", "свекла"], ingredients: "Борщ, Сметана, Сало, Гренки" },
+  { name: "Креветки в темпуре", category: "Закуски", allergens: ["морепродукты", "острое"], ingredients: "Креветки, Соус сладкий чили" },
+  { name: "Картофель фри", category: "Гарниры", allergens: [], ingredients: "Картофель, Масло" }
+  // ... (в реальном проекте сюда копируется весь список из index.html)
+];
+
+// Базовые вопросы по сервису
+const baseQuestions = [
+  { q: "Через сколько минут после оформления начинает действовать карта лояльности?", options: ["Сразу", "Через 10 минут", "Через 30 минут", "На следующий день"], correct: 2 },
+  { q: "Какой уровень карты лояльности дает кэшбэк 7%?", options: ["Приятель", "Дружище", "Лучший друг", "Босс"], correct: 2 },
+  { q: "Что нужно сделать, если гость просит блюдо без лактозы?", options: ["Сказать, что такого нет", "Уточнить, что именно исключаем, и предупредить кухню", "Просто убрать сыр", "Предложить другое блюдо"], correct: 1 },
+  { q: "Сколько времени нужно подойти к гостю первый раз после посадки?", options: ["1-2 минуты", "3-5 минут", "10 минут", "Когда позовет"], correct: 1 },
+  { q: "Если блюдо закончилось, что должен сказать официант?", options: ["У нас это кончилось", "Извините, всё разобрали", "Предложить альтернативу той же категории", "Ничего не говорить"], correct: 2 },
+  { q: "Какое вино идеально подходит к Стейку Рибай?", options: ["Совиньон Блан", "Каберне Совиньон", "Пино Гриджо", "Шампанское"], correct: 1 }
+];
+
+// ==================== ЛОГИКА ====================
+let currentUser = null;
+let currentMode = 'train'; // 'train' или 'exam'
+let currentQuiz = [];
+let quizIndex = 0;
+let quizScore = 0;
+
+function login() {
+  const name = document.getElementById('userName').value.trim();
+  if (!name) return alert('Введи имя');
+  currentUser = name;
+  document.getElementById('displayName').textContent = name;
+  document.getElementById('loginScreen').classList.add('hidden');
+  showMainScreen();
+}
+
+function logout() {
+  currentUser = null;
+  document.getElementById('userName').value = '';
+  document.getElementById('mainScreen').classList.add('hidden');
+  document.getElementById('loginScreen').classList.remove('hidden');
+}
+
+function showMainScreen() {
+  document.getElementById('mainScreen').classList.remove('hidden');
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+}
+
+function startMode(mode) {
+  currentMode = mode;
+  document.getElementById('mainScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  
+  currentQuiz = generateRandomQuestions(20); // Всегда 20 вопросов для единообразия
+  quizIndex = 0;
+  quizScore = 0;
+  
+  renderQuestion();
+}
+
+function generateRandomQuestions(count) {
+  let questions = [];
+  
+  // 1. Базовые вопросы (берем 5 случайных)
+  questions = questions.concat(baseQuestions.sort(() => 0.5 - Math.random()).slice(0, 5));
+  
+  // 2. Вопросы по меню (берем оставшееся количество)
+  let neededMenuQuestions = count - questions.length;
+  let menuQuestions = [];
+  let shuffledMenu = [...menuData].sort(() => 0.5 - Math.random());
+  
+  for (let i = 0; i < neededMenuQuestions; i++) {
+    let dish = shuffledMenu[i % shuffledMenu.length]; // зацикливаем, если блюд меньше, чем нужно
+    if (!dish) continue;
+    
+    let type = Math.floor(Math.random() * 3);
+    
+    if (type === 0) {
+      let cats = ["Салаты", "Супы", "Горячее", "Мангал", "Пицца", "Паста", "Закуски", "Прайм", "Гарниры"];
+      let opts = [dish.category];
+      while(opts.length < 4) {
+        let randCat = cats[Math.floor(Math.random() * cats.length)];
+        if (!opts.includes(randCat)) opts.push(randCat);
+      }
+      menuQuestions.push({ q: "К какой категории относится блюдо: " + dish.name + "?", options: opts, correct: opts.indexOf(dish.category) });
+    } else if (type === 1 && dish.allergens && dish.allergens.length > 0) {
+      let correctAllergen = dish.allergens[0];
+      let allAllergens = ["глютен", "лактоза", "орехи", "морепродукты", "острое", "яйца", "соя"];
+      let safeWrongPool = allAllergens.filter(a => !dish.allergens.includes(a));
+      safeWrongPool.sort(() => 0.5 - Math.random());
+      let opts = [correctAllergen, ...safeWrongPool.slice(0, 3)];
+      opts.sort(() => 0.5 - Math.random());
+      menuQuestions.push({ q: "Выберите аллерген, который есть в блюде: " + dish.name + "?", options: opts, correct: opts.indexOf(correctAllergen) });
+    } else {
+      let rawIngrs = dish.ingredients.split(',').map(s => s.trim()).filter(s => s);
+      let cleanIngrs = rawIngrs.filter(ing => ing.toLowerCase() !== dish.name.toLowerCase() && ing.length > 2);
+      if (cleanIngrs.length > 0) {
+        let correctIngr = cleanIngrs[Math.floor(Math.random() * cleanIngrs.length)];
+        let fakeIngrs = ["Трюфель", "Сливочное масло", "Курица", "Лосось", "Сыр", "Помидоры", "Бекон", "Чеснок"];
+        let opts = [correctIngr];
+        while(opts.length < 4) {
+          let randIng = fakeIngrs[Math.floor(Math.random() * fakeIngrs.length)];
+          if (!opts.includes(randIng)) opts.push(randIng);
+        }
+        menuQuestions.push({ q: "Какой ингредиент входит в блюдо: " + dish.name + "?", options: opts, correct: opts.indexOf(correctIngr) });
+      } else {
+        // Фоллбэк, если ингредиенты плохие
+        let cats = ["Салаты", "Супы", "Горячее", "Мангал", "Пицца", "Паста", "Закуски", "Прайм", "Гарниры"];
+        let opts = [dish.category];
+        while(opts.length < 4) {
+          let randCat = cats[Math.floor(Math.random() * cats.length)];
+          if (!opts.includes(randCat)) opts.push(randCat);
+        }
+        menuQuestions.push({ q: "К какой категории относится блюдо: " + dish.name + "?", options: opts, correct: opts.indexOf(dish.category) });
+      }
+    }
+  }
+  
+  let finalQuestions = questions.concat(menuQuestions);
+  return finalQuestions.sort(() => 0.5 - Math.random()).slice(0, count);
+}
+
+function renderQuestion() {
+  if (quizIndex >= currentQuiz.length) return showResult();
+  
+  const q = currentQuiz[quizIndex];
+  document.getElementById('quizProgress').textContent = `Вопрос ${quizIndex + 1}/${currentQuiz.length}`;
+  document.getElementById('quizScore').textContent = `Правильно: ${quizScore}`;
+  document.getElementById('quizQuestion').textContent = q.q;
+  
+  const optionsDiv = document.getElementById('quizOptions');
+  optionsDiv.innerHTML = '';
+  document.getElementById('nextBtn').classList.add('hidden');
+
+  // Перемешиваем варианты ответов
+  let opts = q.options.map((text, i) => ({ text, isCorrect: i === q.correct }));
+  opts.sort(() => 0.5 - Math.random());
+  
+  // Сохраняем правильный текст для проверки
+  let correctText = q.options[q.correct];
+
+  opts.forEach(opt => {
+    let btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.textContent = opt.text;
+    btn.onclick = () => checkAnswer(btn, opt.text === correctText);
+    optionsDiv.appendChild(btn);
+  });
+}
+
+function checkAnswer(btn, isCorrect) {
+  let allBtns = document.querySelectorAll('.quiz-option');
+  allBtns.forEach(b => b.disabled = true);
+
+  // В режиме тренировки показываем сразу, в экзамене тоже, но без счета в конце (можно оставить так)
+  if (isCorrect) {
+    btn.classList.add('correct');
+    quizScore++;
+    document.getElementById('quizScore').textContent = `Правильно: ${quizScore}`;
+  } else {
+    btn.classList.add('wrong');
+    // Подсвечиваем правильный
+    let q = currentQuiz[quizIndex];
+    let correctText = q.options[q.correct];
+    allBtns.forEach(b => { if (b.textContent === correctText) b.classList.add('correct'); });
+  }
+  
+  document.getElementById('nextBtn').classList.remove('hidden');
+  if (quizIndex === currentQuiz.length - 1) {
+    document.getElementById('nextBtn').textContent = 'Завершить';
+  } else {
+    document.getElementById('nextBtn').textContent = 'Далее';
+  }
+}
+
+function nextQuestion() {
+  quizIndex++;
+  renderQuestion();
+}
+
+function showResult() {
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.remove('hidden');
+  
+  let scoreEl = document.getElementById('resultScore');
+  scoreEl.textContent = `${quizScore}/${currentQuiz.length}`;
+  
+  let msgEl = document.getElementById('resultMsg');
+  if (quizScore === currentQuiz.length) msgEl.textContent = 'Идеально! Ты знаешь всё.';
+  else if (quizScore >= currentQuiz.length * 0.8) msgEl.textContent = 'Отличный результат!';
+  else if (quizScore >= currentQuiz.length * 0.5) msgEl.textContent = 'Неплохо, но есть куда расти.';
+  else msgEl.textContent = 'Нужно повторить материал.';
+
+  // Сохраняем результат в Firebase только если это ЭКЗАМЕН
+  if (currentMode === 'exam' && db) {
+    db.ref('test_results').push({
+      name: currentUser,
+      score: quizScore,
+      total: currentQuiz.length,
+      date: Date.now()
+    }).then(() => {
+      console.log('Результат сохранен');
+    }).catch(err => console.error('Ошибка сохранения:', err));
+  }
+}
+</script>
+</body>
+</html>
