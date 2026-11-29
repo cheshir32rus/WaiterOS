@@ -75,10 +75,22 @@ h1 { font-size:32px; color:var(--accent-primary); letter-spacing:4px; text-align
       <p style="font-size:12px; color:var(--text-muted); margin-top:-5px;">20 вопросов. Результат улетит шефу.</p>
       
       <button class="btn btn-secondary" style="margin-top:20px;" onclick="logout()">Сменить имя</button>
+      <div style="text-align: center; margin-top: 30px; border-top: 1px dashed var(--border); padding-top: 20px;">
+        <button class="btn btn-secondary" style="width: auto; padding: 8px 16px; font-size: 13px;" onclick="promptAdmin()">⚙️ Панель Шефа</button>
+      </div>
     </div>
   </div>
 
-  <!-- ЭКРАН ТЕСТА -->
+    <!-- ЭКРАН АДМИНКИ -->
+  <div id="adminScreen" class="hidden card">
+    <h2 style="font-size: 20px; color: var(--accent-primary); margin-bottom: 20px; text-align: center;">Результаты экзаменов</h2>
+    <div id="adminResultsList" style="max-height: 400px; overflow-y: auto; margin-bottom: 20px;">
+      <!-- Сюда будут загружаться результаты -->
+    </div>
+    <button class="btn" onclick="clearAllResults()" style="background: var(--status-red); color: white;">Очистить всё</button>
+    <button class="btn btn-secondary" onclick="showMainScreen()">Назад</button>
+  </div>
+<!-- ЭКРАН ТЕСТА -->
   <div id="quizScreen" class="hidden card">
     <div class="quiz-header">
       <span id="quizProgress">Вопрос 1/10</span>
@@ -319,6 +331,64 @@ function showResult() {
     }).then(() => {
       console.log('Результат сохранен');
     }).catch(err => console.error('Ошибка сохранения:', err));
+  }
+}
+// ==================== АДМИНКА ====================
+function promptAdmin() {
+  var pin = prompt("Введите PIN шефа:");
+  if (pin === "1990") {
+    loadAdminResults();
+    document.getElementById('mainScreen').classList.add('hidden');
+    document.getElementById('adminScreen').classList.remove('hidden');
+  } else if (pin) {
+    alert("Неверный PIN");
+  }
+}
+
+function loadAdminResults() {
+  var list = document.getElementById('adminResultsList');
+  list.innerHTML = '<p style="text-align:center; color:var(--text-muted);">Загрузка...</p>';
+  
+  if (!db) return;
+
+  db.ref('test_results').once('value').then(function(snapshot) {
+    var data = snapshot.val();
+    if (!data) {
+      list.innerHTML = '<p style="text-align:center; color:var(--text-muted);">Пока нет результатов.</p>';
+      return;
+    }
+    
+    var results = Object.keys(data).map(function(key) {
+      return { id: key, name: data[key].name, score: data[key].score, total: data[key].total, date: data[key].date };
+    });
+    results.sort(function(a, b) { return b.date - a.date; });
+
+    var html = '';
+    results.forEach(function(r) {
+      var dateStr = new Date(r.date).toLocaleString('ru-RU');
+      html += '<div style="padding: 12px 0; border-bottom: 1px solid var(--border);">' +
+                '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+                  '<strong style="font-size:15px; color:var(--text-primary);">' + r.name + '</strong>' +
+                  '<span style="font-size:16px; font-weight:bold; color:' + (r.score >= r.total * 0.8 ? 'var(--status-green)' : 'var(--status-red)') + ';">' + r.score + '/' + r.total + '</span>' +
+                '</div>' +
+                '<div style="font-size:11px; color:var(--text-muted); margin-top:4px;">' + dateStr + '</div>' +
+              '</div>';
+    });
+    list.innerHTML = html;
+  }).catch(function(err) {
+    list.innerHTML = '<p style="color:red; text-align:center;">Ошибка загрузки: ' + err.message + '</p>';
+  });
+}
+
+function clearAllResults() {
+  if (confirm("Вы уверены, что хотите удалить ВСЕ результаты?")) {
+    if (db) {
+      db.ref('test_results').remove().then(function() {
+        loadAdminResults();
+      }).catch(function(err) {
+        alert("Ошибка удаления: " + err.message);
+      });
+    }
   }
 }
 </script>
