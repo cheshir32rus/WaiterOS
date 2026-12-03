@@ -11,7 +11,641 @@
 * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
 :root {
   --bg-primary:#0a0908; --bg-secondary:#1c1a18; --bg-card:rgba(28,26,24,0.72);
+  --accent-primary:#c9b896; --a<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>TestBook — Дача</title>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+<style>
+/* Базовые стили (как в WaiterBook) */
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+:root {
+  --bg-primary:#0a0908; --bg-secondary:#1c1a18; --bg-card:rgba(28,26,24,0.72);
   --accent-primary:#c9b896; --accent-secondary:#b8a684; --accent-soft:#d9c9a8;
+  --text-primary:#e8e4df; --text-secondary:#b8b2ab; --text-muted:#9a9590;
+  --border:rgba(201,184,150,0.15); --border-strong:rgba(201,184,150,0.3);
+  --status-green:#7fb069; --status-red:#c75146;
+}
+body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg-primary); color:var(--text-primary); line-height:1.5; min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:20px; }
+.container { width:100%; max-width:500px; margin:0 auto; }
+h1 { font-size:32px; color:var(--accent-primary); letter-spacing:4px; text-align:center; margin-bottom:4px; text-transform:uppercase; }
+.subtitle { text-align:center; font-size:12px; color:var(--text-secondary); margin-bottom:30px; letter-spacing:2px; text-transform:uppercase; }
+
+/* Карточки */
+.card { background:var(--bg-card); border:1.5px solid var(--border); border-radius:16px; padding:24px; margin-bottom:20px; box-shadow:0 4px 16px rgba(0,0,0,0.4); }
+.input-field { width:100%; padding:14px; background:var(--bg-secondary); border:1.5px solid var(--border); border-radius:12px; color:var(--text-primary); font-size:16px; margin-bottom:16px; outline:none; }
+.input-field:focus { border-color:var(--accent-primary); }
+
+/* Кнопки */
+.btn { width:100%; padding:16px; background:linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%); border:none; border-radius:12px; color:#0a0908; font-size:16px; font-weight:700; cursor:pointer; transition:all 0.3s; text-transform:uppercase; letter-spacing:1px; margin-bottom:10px; }
+.btn:hover { transform:translateY(-2px); box-shadow:0 4px 16px rgba(201,184,150,0.3); }
+.btn-secondary { background:var(--bg-secondary); color:var(--text-secondary); border:1.5px solid var(--border); }
+.btn-secondary:hover { border-color:var(--accent-primary); color:var(--accent-primary); }
+
+/* Экран теста */
+.quiz-header { display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); font-weight:600; margin-bottom:15px; }
+.quiz-question { font-size:18px; margin-bottom:20px; line-height:1.4; color:var(--text-primary); }
+.quiz-option { width:100%; padding:14px 16px; background:var(--bg-secondary); border:1.5px solid var(--border); border-radius:12px; color:var(--text-primary); font-size:15px; text-align:left; cursor:pointer; transition:all 0.2s; margin-bottom:10px; }
+.quiz-option:hover:not(:disabled) { border-color:var(--accent-primary); background:var(--bg-card-hover); }
+.quiz-option.correct { background:rgba(127,176,105,0.2) !important; border-color:var(--status-green) !important; color:var(--status-green) !important; }
+.quiz-option.wrong { background:rgba(199,81,70,0.2) !important; border-color:var(--status-red) !important; color:var(--status-red) !important; }
+.quiz-option:disabled { cursor:default; opacity:0.7; }
+
+/* Результат */
+.result-icon { font-size:64px; text-align:center; margin-bottom:20px; }
+.result-score { font-size:28px; font-weight:bold; color:var(--accent-primary); text-align:center; margin-bottom:10px; }
+.result-msg { text-align:center; color:var(--text-secondary); font-size:14px; margin-bottom:20px; }
+
+.hidden { display:none !important; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>TESTBOOK</h1>
+  <div class="subtitle">Проверка знаний</div>
+
+  <!-- ЭКРАН ВХОДА -->
+  <div id="loginScreen" class="card">
+    <h2 style="text-align:center; margin-bottom:20px; font-size:18px;">Как тебя зовут?</h2>
+    <input type="text" id="userName" class="input-field" placeholder="Введи имя (например: Анна)" autocomplete="off">
+    <button class="btn" onclick="login()">Войти</button>
+  </div>
+
+  <!-- ГЛАВНЫЙ ЭКРАН -->
+    <div id="mainScreen" class="hidden">
+    <div class="card" style="text-align:center;">
+      <h2 style="font-size:20px; margin-bottom:10px;">Привет, <span id="displayName" style="color:var(--accent-primary);"></span>!</h2>
+      <p style="font-size:14px; color:var(--text-secondary); margin-bottom:20px;">Выбери блок для проверки знаний</p>
+      
+      <button class="btn" onclick="startMode('kitchen')" style="background: linear-gradient(135deg, #c9b896, #b8a684);">🍲 Кухня (20 вопросов)</button>
+      <button class="btn" onclick="startMode('service')" style="background: linear-gradient(135deg, #7fb069, #5a8a4a); color: #0a0908;">🍽️ Сервис (20 вопросов)</button>
+      <button class="btn" onclick="startMode('general')" style="background: linear-gradient(135deg, #7fa8c9, #4a7a9a); color: #0a0908;">📚 Общий (30 вопросов)</button>
+      
+      <div style="margin-top: 20px; padding-top: 20px; border-top: 1px dashed var(--border);">
+        <button class="btn" onclick="startMode('exam')" style="background: var(--bg-secondary); border: 1.5px solid var(--status-red); color: var(--status-red);">📝 Экзамен (20 вопросов)</button>
+        <p style="font-size:11px; color:var(--text-muted); margin-top:5px;">Результат экзамена сохраняется в базе</p>
+      </div>
+      
+      <div style="text-align: center; margin-top: 30px; border-top: 1px dashed var(--border); padding-top: 20px;">
+        <button class="btn btn-secondary" style="width: auto; padding: 8px 16px; font-size: 13px;" onclick="promptAdmin()">⚙️ Панель Шефа</button>
+        <button class="btn btn-secondary" style="width: auto; padding: 8px 16px; font-size: 13px; margin-left: 10px;" onclick="logout()">🚪 Выйти</button>
+      </div>
+    </div>
+  </div>
+
+    <!-- ЭКРАН АДМИНКИ -->
+  <div id="adminScreen" class="hidden card">
+    <h2 style="font-size: 20px; color: var(--accent-primary); margin-bottom: 20px; text-align: center;">Результаты экзаменов</h2>
+    <div id="adminResultsList" style="max-height: 400px; overflow-y: auto; margin-bottom: 20px;">
+      <!-- Сюда будут загружаться результаты -->
+    </div>
+    <button class="btn" onclick="clearAllResults()" style="background: var(--status-red); color: white;">Очистить всё</button>
+    <button class="btn btn-secondary" onclick="showMainScreen()">Назад</button>
+  </div>
+<!-- ЭКРАН ТЕСТА -->
+  <div id="quizScreen" class="hidden card">
+    <div class="quiz-header">
+      <span id="quizProgress">Вопрос 1/10</span>
+      <span id="quizScore">Правильно: 0</span>
+    </div>
+    <div class="quiz-question" id="quizQuestion"></div>
+    <div id="quizOptions"></div>
+    <button class="btn hidden" id="nextBtn" style="margin-top:10px;" onclick="nextQuestion()">Далее</button>
+  </div>
+
+  <!-- ЭКРАН РЕЗУЛЬТАТА -->
+  <div id="resultScreen" class="hidden card">
+    <div class="result-icon" id="resultIcon">🏆</div>
+    <div class="result-score" id="resultScore">0/0</div>
+    <div class="result-msg" id="resultMsg"></div>
+    <button class="btn" onclick="showMainScreen()">На главную</button>
+  </div>
+</div>
+
+<script>
+// ==================== FIREBASE ====================
+const firebaseConfig = {
+  apiKey: "AIzaSyD0btkgb0fubdPxRK4CNKkH-uEZWdCwvz8",
+  authDomain: "dacha-waiteros.firebaseapp.com",
+  databaseURL: "https://dacha-waiteros-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "dacha-waiteros",
+  storageBucket: "dacha-waiteros.firebasestorage.app",
+  messagingSenderId: "426670517004",
+  appId: "1:426670517004:web:227223af23eddd3dfc7729"
+};
+let db = null;
+try { firebase.initializeApp(firebaseConfig); db = firebase.database(); } catch(e) { console.log('Firebase error', e); }
+
+// ==================== ДАННЫЕ (ИЗ WAITERBOOK) ====================
+// Для простоты мы используем тот же массив блюд, но в реальном проекте его можно вынести в JSON
+const menuData = [
+  { name: "Салат Дача", category: "Салаты", allergens: ["лактоза"], ingredients: "Микс салатов, Огурцы, Помидоры Черри, Редис, Перец" },
+  { name: "Стейк Рибай", category: "Прайм", allergens: ["лактоза"], ingredients: "Говядина Рибай, Масло сливочное, Чеснок, Розмарин" },
+  { name: "Пицца Брянская", category: "Пицца", allergens: ["глютен", "лактоза"], ingredients: "Тесто, Соус томатный, Сыр, Курица, Бекон" },
+  { name: "Борщ", category: "Супы", allergens: ["лактоза", "свекла"], ingredients: "Борщ, Сметана, Сало, Гренки" },
+  { name: "Креветки в темпуре", category: "Закуски", allergens: ["морепродукты", "острое"], ingredients: "Креветки, Соус сладкий чили" },
+  { name: "Картофель фри", category: "Гарниры", allergens: [], ingredients: "Картофель, Масло" }
+  // ... (в реальном проекте сюда копируется весь список из index.html)
+];
+
+// Базовые вопросы по сервису
+const baseQuestions = [
+  // 1. Роль официанта
+  { q: "Что важнее всего для официанта при общении с гостем?", options: ["Скорость", "Улыбка и уверенность", "Знание всех блюд наизусть", "Красивая форма"], correct: 1 },
+  { q: "Что делать, если гость задал вопрос, на который ты не знаешь ответа?", options: ["Сказать 'Я не знаю'", "Придумать что-то", "Сказать 'Сейчас уточню' и спросить у кухни", "Предложить другое блюдо"], correct: 2 },
+  
+  // 2. Встреча гостя
+  { q: "Когда нужно поздороваться с гостем?", options: ["Когда он сядет за стол", "Как только он зашел в зал", "Когда он попросит меню", "Через 5 минут"], correct: 1 },
+  { q: "Что нужно предложить гостю с ребенком сразу?", options: ["Детское меню и стульчик", "Взрослое меню", "Счет", "Ничего"], correct: 0 },
+  
+  // 3. Первый подход
+  { q: "Через сколько минут нужно подойти к гостю после посадки?", options: ["1-2 минуты", "3-5 минут", "10 минут", "Когда позовет"], correct: 1 },
+  { q: "Какая фраза лучше всего подходит для первого подхода?", options: ["Что будете?", "Вы готовы сделать заказ?", "Добрый вечер. Я готов принять заказ, когда вы будете готовы", "У нас всё вкусно"], correct: 2 },
+  
+  // 4. Приём заказа и скрипты
+  { q: "Что сказать, если гость спрашивает 'Что вкусно?'", options: ["У нас всё вкусно", "Я не знаю", "Сегодня гости часто берут [блюдо], лично мне нравится [блюдо] — оно сочное", "Возьмите самое дорогое"], correct: 2 },
+  { q: "Какой из этих вопросов помогает сузить выбор гостя?", options: ["Что будете?", "Вы любите мясо, рыбу или что-то лёгкое?", "Вам посчитать?", "Всё готово?"], correct: 1 },
+  { q: "Что нужно сделать перед уходом от столика после принятия заказа?", options: ["Повторить заказ", "Спросить про чаевые", "Убрать меню", "Пожелать хорошего дня"], correct: 0 },
+  
+  // 5. Аллергены
+  { q: "Что нужно сделать, если гость просит блюдо без лактозы?", options: ["Сказать, что такого нет", "Уточнить, что именно исключаем, и предупредить кухню", "Просто убрать сыр", "Предложить другое блюдо"], correct: 1 },
+  { q: "Какой аллерген содержится в соусе Цезарь?", options: ["Орехи", "Рыба (анчоусы)", "Соя", "Глютен"], correct: 1 },
+  { q: "В каком блюде есть глютен (сухарики)?", options: ["Салат Дача", "Салат Цезарь", "Стейк Рибай", "Уха"], correct: 1 },
+  { q: "Что нужно сделать, если гость строго без глютена?", options: ["Убрать хлеб", "Уточнить у кухни состав соуса", "Предложить пиццу", "Ничего не делать"], correct: 1 },
+  
+  // 6. Подача и контроль
+  { q: "С какой стороны подают блюдо гостю?", options: ["Слева", "Справа", "Спереди", "Сзади"], correct: 1 },
+  { q: "Что сказать при подаче горячего блюда?", options: ["Приятного аппетита", "Осторожно, тарелка горячая", "Ваш заказ", "Кушайте"], correct: 1 },
+  { q: "Через сколько минут после подачи нужно поинтересоваться, всё ли в порядке?", options: ["Сразу", "Через 2-3 минуты", "Через 10 минут", "Когда доест"], correct: 1 },
+  
+  // 7. Счёт и прощание
+  { q: "Когда нужно подавать счёт?", options: ["Сразу после еды", "По первому намёку гостя (жест или просьба)", "Через 15 минут после еды", "Когда гость встанет"], correct: 1 },
+  { q: "Что нужно сказать при прощании?", options: ["До свидания", "Спасибо, что были с нами. Ждём вас снова!", "Приходите еще", "Всё"], correct: 1 },
+  
+  // 8. Жалобы и конфликты
+  { q: "Что нужно сделать в первую очередь, если гость жалуется?", options: ["Спорить", "Слушать и извиниться", "Позвать шефа", "Предложить скидку"], correct: 1 },
+  { q: "Что делать, если гость говорит, что блюдо холодное?", options: ["Сказать, что так и должно быть", "Извиниться и предложить переготовить", "Убрать со стола", "Принести счет"], correct: 1 },
+  { q: "Можно ли спорить с гостем, если он не прав?", options: ["Да, если он не прав", "Нет, никогда", "Только если он пьян", "Только с разрешения шефа"], correct: 1 },
+  
+  // 9. Тайминги
+  { q: "Сколько времени отводится на подачу салатов и закусок?", options: ["3-5 минут", "10 минут", "20 минут", "30 минут"], correct: 1 },
+  { q: "Сколько времени отводится на подачу горячего?", options: ["5-10 минут", "15-20 минут", "30 минут", "40 минут"], correct: 1 },
+  
+  // 10. Карта лояльности
+  { q: "Через сколько минут после оформления начинает действовать карта лояльности?", options: ["Сразу", "Через 10 минут", "Через 30 минут", "На следующий день"], correct: 2 },
+  { q: "Какой уровень карты лояльности дает кэшбэк 7%?", options: ["Приятель", "Дружище", "Лучший друг", "Босс"], correct: 2 },
+  { q: "Сколько бонусов начисляется после первого посещения?", options: ["100", "200", "500", "1000"], correct: 1 },
+  
+  // 11. POS и касса
+  { q: "Когда нужно пробивать блюда в POS-системе?", options: ["Перед подачей", "Сразу при принятии заказа", "В конце смены", "Когда гость попросит счет"], correct: 1 },
+  { q: "Что делать, если пробил не то блюдо?", options: ["Удалить чек самому", "Позвать администратора", "Ничего не делать", "Сказать гостю, что так и надо"], correct: 1 },
+  
+  // 12. Чек-лист смены
+  { q: "Что нужно сделать перед открытием смены?", options: ["Проверить брони и стоп-лист", "Поесть", "Позвонить шефу", "Убрать зал"], correct: 0 },
+  { q: "Что нужно сделать при закрытии смены?", options: ["Уйти домой", "Сдать смену и выключить свет", "Оставить грязную посуду", "Ничего"], correct: 1 },
+  
+  // 13. Стоп-лист
+  { q: "Если блюдо закончилось, что должен сказать официант?", options: ["У нас это кончилось", "Извините, всё разобрали", "Предложить альтернативу той же категории", "Ничего не говорить"], correct: 2 },
+  { q: "Какую альтернативу предложить, если закончился суп?", options: ["Салат", "Другой суп", "Десерт", "Стейк"], correct: 1 },
+  
+  // 14. Работа с командой
+  { q: "Можно ли перекладывать свои ошибки на кухню?", options: ["Да, если они виноваты", "Нет, нужно самому разбираться", "Иногда можно", "Только если шеф разрешит"], correct: 1 },
+  { q: "Что делать, если у тебя свободная минута?", options: ["Стоять в телефоне", "Помочь коллегам", "Пойти покурить", "Спрятаться в подсобке"], correct: 1 },
+  
+  // 15. Внешний вид
+  { q: "Что должно быть на официанте во время смены?", options: ["Чистая форма и фартук", "Только футболка", "Спортивный костюм", "Любая одежда"], correct: 0 },
+  
+  // Справочник: Стейки
+  { q: "Какая идеальная прожарка для стейка Рибай?", options: ["Well Done", "Rare", "Medium Rare - Medium", "Medium Well"], correct: 2 },
+  { q: "Из какой части говядины делают Филе Миньон?", options: ["Толстый край", "Тонкий край", "Вырезка", "Диафрагма"], correct: 2 },
+  { q: "Что означает прожарка Medium Well?", options: ["С кровью", "Почти прожаренная (слегка розовый центр)", "Средняя", "Полностью прожаренная"], correct: 1 },
+  { q: "Какой стейк самый нежный?", options: ["Рибай", "Стриплойн", "Филе Миньон", "Скерт"], correct: 2 },
+  
+  // Справочник: Соусы
+  { q: "Что является основой соуса Бешамель?", options: ["Томаты", "Сливки и мука", "Соевый соус", "Орехи"], correct: 1 },
+  { q: "Какой основной ингредиент входит в соус Цезарь?", options: ["Майонез", "Томатная паста", "Соевый соус", "Сливки"], correct: 0 },
+  { q: "Какой соус подают к Креветкам в темпуре?", options: ["Цезарь", "Бешамель", "Сладкий чили", "Ореховый"], correct: 2 },
+  
+  // Справочник: Мангал
+  { q: "Какая часть свинины самая сочная для шашлыка?", options: ["Шея", "Лопатка", "Окорок", "Грудинка"], correct: 0 },
+  { q: "Что подают к шашлыку из свиной шеи?", options: ["Лаваш и лук", "Картофель фри", "Рис", "Гречку"], correct: 0 },
+  
+  // Справочник: Рыба
+  { q: "С чем подают стейк лосося?", options: ["С лимоном", "С сыром", "С беконом", "С орехами"], correct: 0 },
+  { q: "Какое вино идеально подходит к Стейку Рибай?", options: ["Совиньон Блан", "Каберне Совиньон", "Пино Гриджо", "Шампанское"], correct: 1 },
+  
+  // Справочник: Мираторг
+  { q: "Какая порода коров используется в Мираторг?", options: ["Герефорд", "Абердин-Ангус", "Шароле", "Лимузин"], correct: 1 },
+  { q: "Сколько дней выдерживается мясо Мираторг?", options: ["1-3 дня", "7 дней", "21-28 дней", "60 дней"], correct: 2 }
+];
+
+// ==================== ЛОГИКА ====================
+let currentUser = null;
+let currentMode = 'train'; // 'train' или 'exam'
+let currentQuiz = [];
+let quizIndex = 0;
+let quizScore = 0;
+
+function login() {
+  const name = document.getElementById('userName').value.trim();
+  if (!name) return alert('Введи имя');
+  currentUser = name;
+  document.getElementById('displayName').textContent = name;
+  document.getElementById('loginScreen').classList.add('hidden');
+  showMainScreen();
+}
+
+function logout() {
+  currentUser = null;
+  document.getElementById('userName').value = '';
+  document.getElementById('mainScreen').classList.add('hidden');
+  document.getElementById('loginScreen').classList.remove('hidden');
+}
+
+function showMainScreen() {
+  document.getElementById('mainScreen').classList.remove('hidden');
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+}
+
+function startMode(mode) {
+  currentMode = mode;
+  document.getElementById('mainScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  
+  currentQuiz = generateRandomQuestions(20); // Всегда 20 вопросов для единообразия
+  quizIndex = 0;
+  quizScore = 0;
+  
+  renderQuestion();
+}
+
+function generateRandomQuestions(count) {
+  let questions = [];
+  
+  // 1. Базовые вопросы (берем 5 случайных)
+  questions = questions.concat(baseQuestions.sort(() => 0.5 - Math.random()).slice(0, 5));
+  
+  // 2. Вопросы по меню (берем оставшееся количество)
+  let neededMenuQuestions = count - questions.length;
+  let menuQuestions = [];
+  let shuffledMenu = [...menuData].sort(() => 0.5 - Math.random());
+  
+  for (let i = 0; i < neededMenuQuestions; i++) {
+    let dish = shuffledMenu[i % shuffledMenu.length]; // зацикливаем, если блюд меньше, чем нужно
+    if (!dish) continue;
+    
+    let type = Math.floor(Math.random() * 3);
+    
+    if (type === 0) {
+      let cats = ["Салаты", "Супы", "Горячее", "Мангал", "Пицца", "Паста", "Закуски", "Прайм", "Гарниры"];
+      let opts = [dish.category];
+      while(opts.length < 4) {
+        let randCat = cats[Math.floor(Math.random() * cats.length)];
+        if (!opts.includes(randCat)) opts.push(randCat);
+      }
+      menuQuestions.push({ q: "К какой категории относится блюдо: " + dish.name + "?", options: opts, correct: opts.indexOf(dish.category) });
+    } else if (type === 1 && dish.allergens && dish.allergens.length > 0) {
+      let correctAllergen = dish.allergens[0];
+      let allAllergens = ["глютен", "лактоза", "орехи", "морепродукты", "острое", "яйца", "соя"];
+      let safeWrongPool = allAllergens.filter(a => !dish.allergens.includes(a));
+      safeWrongPool.sort(() => 0.5 - Math.random());
+      let opts = [correctAllergen, ...safeWrongPool.slice(0, 3)];
+      opts.sort(() => 0.5 - Math.random());
+      menuQuestions.push({ q: "Выберите аллерген, который есть в блюде: " + dish.name + "?", options: opts, correct: opts.indexOf(correctAllergen) });
+    } else {
+      let rawIngrs = dish.ingredients.split(',').map(s => s.trim()).filter(s => s);
+      let cleanIngrs = rawIngrs.filter(ing => ing.toLowerCase() !== dish.name.toLowerCase() && ing.length > 2);
+      if (cleanIngrs.length > 0) {
+        let correctIngr = cleanIngrs[Math.floor(Math.random() * cleanIngrs.length)];
+        let fakeIngrs = ["Трюфель", "Сливочное масло", "Курица", "Лосось", "Сыр", "Помидоры", "Бекон", "Чеснок"];
+        let opts = [correctIngr];
+        while(opts.length < 4) {
+          let randIng = fakeIngrs[Math.floor(Math.random() * fakeIngrs.length)];
+          if (!opts.includes(randIng)) opts.push(randIng);
+        }
+        menuQuestions.push({ q: "Какой ингредиент входит в блюдо: " + dish.name + "?", options: opts, correct: opts.indexOf(correctIngr) });
+      } else {
+        // Фоллбэк, если ингредиенты плохие
+        let cats = ["Салаты", "Супы", "Горячее", "Мангал", "Пицца", "Паста", "Закуски", "Прайм", "Гарниры"];
+        let opts = [dish.category];
+        while(opts.length < 4) {
+          let randCat = cats[Math.floor(Math.random() * cats.length)];
+          if (!opts.includes(randCat)) opts.push(randCat);
+        }
+        menuQuestions.push({ q: "К какой категории относится блюдо: " + dish.name + "?", options: opts, correct: opts.indexOf(dish.category) });
+      }
+    }
+  }
+  
+  let finalQuestions = questions.concat(menuQuestions);
+  return finalQuestions.sort(() => 0.5 - Math.random()).slice(0, count);
+}
+
+function renderQuestion() {
+  if (quizIndex >= currentQuiz.length) return showResult();
+  
+  const q = currentQuiz[quizIndex];
+  document.getElementById('quizProgress').textContent = `Вопрос ${quizIndex + 1}/${currentQuiz.length}`;
+  document.getElementById('quizScore').textContent = `Правильно: ${quizScore}`;
+  document.getElementById('quizQuestion').textContent = q.q;
+  
+  const optionsDiv = document.getElementById('quizOptions');
+  optionsDiv.innerHTML = '';
+  document.getElementById('nextBtn').classList.add('hidden');
+
+  // Перемешиваем варианты ответов
+  let opts = q.options.map((text, i) => ({ text, isCorrect: i === q.correct }));
+  opts.sort(() => 0.5 - Math.random());
+  
+  // Сохраняем правильный текст для проверки
+  let correctText = q.options[q.correct];
+
+  opts.forEach(opt => {
+    let btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.textContent = opt.text;
+    btn.onclick = () => checkAnswer(btn, opt.text === correctText);
+    optionsDiv.appendChild(btn);
+  });
+}
+
+function checkAnswer(btn, isCorrect) {
+  let allBtns = document.querySelectorAll('.quiz-option');
+  allBtns.forEach(b => b.disabled = true);
+
+  // В режиме тренировки показываем сразу, в экзамене тоже, но без счета в конце (можно оставить так)
+  if (isCorrect) {
+    btn.classList.add('correct');
+    quizScore++;
+    document.getElementById('quizScore').textContent = `Правильно: ${quizScore}`;
+  } else {
+    btn.classList.add('wrong');
+    // Подсвечиваем правильный
+    let q = currentQuiz[quizIndex];
+    let correctText = q.options[q.correct];
+    allBtns.forEach(b => { if (b.textContent === correctText) b.classList.add('correct'); });
+  }
+  
+  document.getElementById('nextBtn').classList.remove('hidden');
+  if (quizIndex === currentQuiz.length - 1) {
+    document.getElementById('nextBtn').textContent = 'Завершить';
+  } else {
+    document.getElementById('nextBtn').textContent = 'Далее';
+  }
+}
+
+function nextQuestion() {
+  quizIndex++;
+  renderQuestion();
+}
+
+function showResult() {
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.remove('hidden');
+  
+  let scoreEl = document.getElementById('resultScore');
+  scoreEl.textContent = `${quizScore}/${currentQuiz.length}`;
+  
+  let msgEl = document.getElementById('resultMsg');
+  if (quizScore === currentQuiz.length) msgEl.textContent = 'Идеально! Ты знаешь всё.';
+  else if (quizScore >= currentQuiz.length * 0.8) msgEl.textContent = 'Отличный результат!';
+  else if (quizScore >= currentQuiz.length * 0.5) msgEl.textContent = 'Неплохо, но есть куда расти.';
+  else msgEl.textContent = 'Нужно повторить материал.';
+
+  // Сохраняем результат в Firebase только если это ЭКЗАМЕН
+  if (currentMode === 'exam' && db) {
+    db.ref('test_results').push({
+      name: currentUser,
+      score: quizScore,
+      total: currentQuiz.length,
+      date: Date.now()
+    }).then(() => {
+      console.log('Результат сохранен');
+    }).catch(err => console.error('Ошибка сохранения:', err));
+  }
+}
+// ==================== АДМИНКА ====================
+function promptAdmin() {
+  var pin = prompt("Введите PIN шефа:");
+  if (pin === "1990") {
+    loadAdminResults();
+    document.getElementById('mainScreen').classList.add('hidden');
+    document.getElementById('adminScreen').classList.remove('hidden');
+  } else if (pin) {
+    alert("Неверный PIN");
+  }
+}
+
+function loadAdminResults() {
+  var list = document.getElementById('adminResultsList');
+  list.innerHTML = '<p style="text-align:center; color:var(--text-muted);">Загрузка...</p>';
+  
+  if (!db) return;
+
+  db.ref('test_results').once('value').then(function(snapshot) {
+    var data = snapshot.val();
+    if (!data) {
+      list.innerHTML = '<p style="text-align:center; color:var(--text-muted);">Пока нет результатов.</p>';
+      return;
+    }
+    
+    var results = Object.keys(data).map(function(key) {
+      return { id: key, name: data[key].name, score: data[key].score, total: data[key].total, date: data[key].date };
+    });
+    results.sort(function(a, b) { return b.date - a.date; });
+
+    var html = '';
+    results.forEach(function(r) {
+      var dateStr = new Date(r.date).toLocaleString('ru-RU');
+      html += '<div style="padding: 12px 0; border-bottom: 1px solid var(--border);">' +
+                '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+                  '<strong style="font-size:15px; color:var(--text-primary);">' + r.name + '</strong>' +
+                  '<span style="font-size:16px; font-weight:bold; color:' + (r.score >= r.total * 0.8 ? 'var(--status-green)' : 'var(--status-red)') + ';">' + r.score + '/' + r.total + '</span>' +
+                '</div>' +
+                '<div style="font-size:11px; color:var(--text-muted); margin-top:4px;">' + dateStr + '</div>' +
+              '</div>';
+    });
+    list.innerHTML = html;
+  }).catch(function(err) {
+    list.innerHTML = '<p style="color:red; text-align:center;">Ошибка загрузки: ' + err.message + '</p>';
+  });
+}
+
+function clearAllResults() {
+  if (confirm("Вы уверены, что хотите удалить ВСЕ результаты?")) {
+    if (db) {
+      db.ref('test_results').remove().then(function() {
+        loadAdminResults();
+      }).catch(function(err) {
+        alert("Ошибка удаления: " + err.message);
+      });
+    }
+  }
+}
+// ==================== НОВАЯ БАЗА ВОПРОСОВ ====================
+const serviceQuestions = [
+  // Роль, Встреча, Подход
+  { q: "Что важнее всего для официанта при общении с гостем?", options: ["Скорость", "Улыбка и уверенность", "Знание всех блюд наизусть", "Красивая форма"], correct: 1 },
+  { q: "Что делать, если гость задал вопрос, на который ты не знаешь ответа?", options: ["Сказать 'Я не знаю'", "Придумать что-то", "Сказать 'Сейчас уточню' и спросить у кухни", "Предложить другое блюдо"], correct: 2 },
+  { q: "Когда нужно поздороваться с гостем?", options: ["Когда он сядет за стол", "Как только он зашел в зал", "Когда он попросит меню", "Через 5 минут"], correct: 1 },
+  { q: "Что нужно предложить гостю с ребенком сразу?", options: ["Детское меню и стульчик", "Взрослое меню", "Счет", "Ничего"], correct: 0 },
+  { q: "Через сколько минут нужно подойти к гостю после посадки?", options: ["1-2 минуты", "3-5 минут", "10 минут", "Когда позовет"], correct: 1 },
+  { q: "Какая фраза лучше всего подходит для первого подхода?", options: ["Что будете?", "Вы готовы сделать заказ?", "Добрый вечер. Я готов принять заказ, когда вы будете готовы", "У нас всё вкусно"], correct: 2 },
+  
+  // Скрипты, Аллергены
+  { q: "Что сказать, если гость спрашивает 'Что вкусно?'", options: ["У нас всё вкусно", "Я не знаю", "Сегодня гости часто берут [блюдо], лично мне нравится [блюдо] — оно сочное", "Возьмите самое дорогое"], correct: 2 },
+  { q: "Что нужно сделать перед уходом от столика после принятия заказа?", options: ["Повторить заказ", "Спросить про чаевые", "Убрать меню", "Пожелать хорошего дня"], correct: 0 },
+  { q: "Что нужно сделать, если гость просит блюдо без лактозы?", options: ["Сказать, что такого нет", "Уточнить, что именно исключаем, и предупредить кухню", "Просто убрать сыр", "Предложить другое блюдо"], correct: 1 },
+  { q: "Что нужно сделать, если гость строго без глютена?", options: ["Убрать хлеб", "Уточнить у кухни состав соуса", "Предложить пиццу", "Ничего не делать"], correct: 1 },
+  
+  // Подача, Счёт, Жалобы
+  { q: "С какой стороны подают блюдо гостю?", options: ["Слева", "Справа", "Спереди", "Сзади"], correct: 1 },
+  { q: "Что сказать при подаче горячего блюда?", options: ["Приятного аппетита", "Осторожно, тарелка горячая", "Ваш заказ", "Кушайте"], correct: 1 },
+  { q: "Через сколько минут после подачи нужно поинтересоваться, всё ли в порядке?", options: ["Сразу", "Через 2-3 минуты", "Через 10 минут", "Когда доест"], correct: 1 },
+  { q: "Когда нужно подавать счёт?", options: ["Сразу после еды", "По первому намёку гостя", "Через 15 минут после еды", "Когда гость встанет"], correct: 1 },
+  { q: "Что нужно сделать в первую очередь, если гость жалуется?", options: ["Спорить", "Слушать и извиниться", "Позвать шефа", "Предложить скидку"], correct: 1 },
+  { q: "Что делать, если гость говорит, что блюдо холодное?", options: ["Сказать, что так и должно быть", "Извиниться и предложить переготовить", "Убрать со стола", "Принести счет"], correct: 1 },
+  
+  // Тайминги, Лояльность, Стоп-лист, POS
+  { q: "Сколько времени отводится на подачу салатов?", options: ["3-5 минут", "10 минут", "20 минут", "30 минут"], correct: 1 },
+  { q: "Сколько времени отводится на подачу горячего?", options: ["5-10 минут", "15-20 минут", "30 минут", "40 минут"], correct: 1 },
+  { q: "Через сколько минут начинает действовать карта лояльности?", options: ["Сразу", "Через 10 минут", "Через 30 минут", "На следующий день"], correct: 2 },
+  { q: "Какой уровень карты лояльности дает кэшбэк 7%?", options: ["Приятель", "Дружище", "Лучший друг", "Босс"], correct: 2 },
+  { q: "Если блюдо закончилось, что должен сказать официант?", options: ["У нас это кончилось", "Извините, всё разобрали", "Предложить альтернативу той же категории", "Ничего не говорить"], correct: 2 },
+  { q: "Когда нужно пробивать блюда в POS-системе?", options: ["Перед подачей", "Сразу при принятии заказа", "В конце смены", "Когда гость попросит счет"], correct: 1 }
+];
+
+const kitchenQuestions = [
+  // Стейки, Мясо, Соусы
+  { q: "Какая идеальная прожарка для стейка Рибай?", options: ["Well Done", "Rare", "Medium Rare - Medium", "Medium Well"], correct: 2 },
+  { q: "Из какой части говядины делают Филе Миньон?", options: ["Толстый край", "Тонкий край", "Вырезка", "Диафрагма"], correct: 2 },
+  { q: "Что означает прожарка Medium Well?", options: ["С кровью", "Почти прожаренная", "Средняя", "Полностью прожаренная"], correct: 1 },
+  { q: "Какой стейк самый нежный?", options: ["Рибай", "Стриплойн", "Филе Миньон", "Скерт"], correct: 2 },
+  { q: "Что является основой соуса Бешамель?", options: ["Томаты", "Сливки и мука", "Соевый соус", "Орехи"], correct: 1 },
+  { q: "В каком соусе есть анчоусы?", options: ["Бешамель", "Цезарь", "Терияки", "Томатный"], correct: 1 },
+  { q: "Какой соус подают к Креветкам в темпуре?", options: ["Цезарь", "Бешамель", "Сладкий чили", "Ореховый"], correct: 2 },
+  { q: "С чем подают стейк лосося?", options: ["С лимоном", "С сыром", "С беконом", "С орехами"], correct: 0 },
+  { q: "Какое вино идеально подходит к Стейку Рибай?", options: ["Совиньон Блан", "Каберне Совиньон", "Пино Гриджо", "Шампанское"], correct: 1 },
+  { q: "Какая порода коров используется в Мираторг?", options: ["Герефорд", "Абердин-Ангус", "Шароле", "Лимузин"], correct: 1 },
+  { q: "Сколько дней выдерживается мясо Мираторг?", options: ["1-3 дня", "7 дней", "21-28 дней", "60 дней"], correct: 2 },
+  { q: "В каком блюде есть глютен (сухарики)?", options: ["Салат Дача", "Салат Цезарь", "Стейк Рибай", "Уха"], correct: 1 },
+  { q: "Какой аллерген содержится в соусе Цезарь?", options: ["Рыба", "Яйца (майонез)", "Орехи", "Соя"], correct: 1 },
+  { q: "Из чего делают соус Терияки?", options: ["Сливки", "Соевый соус и мёд", "Томаты", "Грецкие орехи"], correct: 1 }
+];
+
+// Черный список "неважных" ингредиентов (специи, украшения)
+const stopWords = ["чеснок", "розмарин", "тимьян", "соль", "перец", "зелень", "укроп", "петрушка", "масло", "соус", "крем", "бальзамик", "специи"];
+
+function startMode(mode) {
+  currentMode = mode;
+  document.getElementById('mainScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  
+  let qCount = 20;
+  if (mode === 'general') qCount = 30;
+  if (mode === 'exam') qCount = 20;
+  
+  currentQuiz = generateTest(mode, qCount);
+  quizIndex = 0;
+  quizScore = 0;
+  
+  renderQuestion();
+}
+
+function generateTest(mode, count) {
+  let finalPool = [];
+  
+  if (mode === 'service') {
+    finalPool = [...serviceQuestions].sort(() => 0.5 - Math.random()).slice(0, count);
+  } 
+  else if (mode === 'kitchen') {
+    // Берем 14 готовых вопросов по кухне + 6 генерируем по меню
+    let baseKitchen = [...kitchenQuestions].sort(() => 0.5 - Math.random()).slice(0, 14);
+    let menuGenerated = generateMenuQuestions(6);
+    finalPool = baseKitchen.concat(menuGenerated);
+  } 
+  else if (mode === 'general') {
+    // Микс: 10 сервис, 10 кухня, 10 меню
+    let s = [...serviceQuestions].sort(() => 0.5 - Math.random()).slice(0, 10);
+    let k = [...kitchenQuestions].sort(() => 0.5 - Math.random()).slice(0, 10);
+    let m = generateMenuQuestions(10);
+    finalPool = s.concat(k).concat(m);
+  } 
+  else if (mode === 'exam') {
+    // Экзамен: 8 сервис, 6 кухня, 6 меню
+    let s = [...serviceQuestions].sort(() => 0.5 - Math.random()).slice(0, 8);
+    let k = [...kitchenQuestions].sort(() => 0.5 - Math.random()).slice(0, 6);
+    let m = generateMenuQuestions(6);
+    finalPool = s.concat(k).concat(m);
+  }
+  
+  return finalPool.sort(() => 0.5 - Math.random());
+}
+
+// Генератор вопросов по меню (только по ингредиентам и аллергенам, без категорий)
+function generateMenuQuestions(count) {
+  let questions = [];
+  let shuffledMenu = [...menuData].sort(() => 0.5 - Math.random());
+  
+  for (let i = 0; i < count; i++) {
+    let dish = shuffledMenu[i % shuffledMenu.length];
+    if (!dish) continue;
+    
+    let type = Math.random() > 0.5 ? 'allergen' : 'ingredient';
+    
+    // Вопрос по аллергенам
+    if (type === 'allergen' && dish.allergens && dish.allergens.length > 0) {
+      let correctAllergen = dish.allergens[0];
+      let allAllergens = ["глютен", "лактоза", "орехи", "морепродукты", "острое", "яйца", "соя"];
+      let safeWrongPool = allAllergens.filter(a => !dish.allergens.includes(a));
+      safeWrongPool.sort(() => 0.5 - Math.random());
+      let opts = [correctAllergen, ...safeWrongPool.slice(0, 3)];
+      opts.sort(() => 0.5 - Math.random());
+      questions.push({ q: "Выберите аллерген, который есть в блюде: " + dish.name + "?", options: opts, correct: opts.indexOf(correctAllergen) });
+    } 
+    // Вопрос по ингредиентам (с фильтрацией)
+    else {
+      let rawIngrs = dish.ingredients.split(',').map(s => s.trim()).filter(s => s);
+      
+      // Отфильтровываем название блюда и "мусорные" слова (специи, украшения)
+      let cleanIngrs = rawIngrs.filter(ing => {
+        let lower = ing.toLowerCase();
+        return lower !== dish.name.toLowerCase() && lower.length > 2 && !stopWords.some(w => lower.includes(w));
+      });
+      
+      // Если после фильтрации остались нормальные продукты (мясо, рыба, сыр и т.д.)
+      if (cleanIngrs.length > 0) {
+        let correctIngr = cleanIngrs[Math.floor(Math.random() * cleanIngrs.length)];
+        let fakeIngrs = ["Трюфель", "Сливочное масло", "Курица", "Лосось", "Сыр", "Помидоры", "Бекон", "Говядина", "Креветки", "Грибы"];
+        let opts = [correctIngr];
+        while(opts.length < 4) {
+          let randIng = fakeIngrs[Math.floor(Math.random() * fakeIngrs.length)];
+          if (!opts.includes(randIng)) opts.push(randIng);
+        }
+        questions.push({ q: "Какой основной ингредиент входит в блюдо: " + dish.name + "?", options: opts, correct: opts.indexOf(correctIngr) });
+      } 
+      // Если ингредиенты сплошь специи (как в супе), делаем вопрос по аллергенам
+      else if (dish.allergens && dish.allergens.length > 0) {
+        let correctAllergen = dish.allergens[0];
+        let allAllergens = ["глютен", "лактоза", "орехи", "морепродукты", "острое", "яйца", "соя"];
+        let opts = [correctAllergen, ...allAllergens.filter(a => !dish.allergens.includes(a)).slice(0, 3)];
+        opts.sort(() => 0.5 - Math.random());
+        questions.push({ q: "Выберите аллерген, который есть в блюде: " + dish.name + "?", options: opts, correct: opts.indexOf(correctAllergen) });
+      }
+    }
+  }
+  return questions;
+}
+</script>
+</body>
+</html>ccent-secondary:#b8a684; --accent-soft:#d9c9a8;
   --text-primary:#e8e4df; --text-secondary:#b8b2ab; --text-muted:#9a9590;
   --border:rgba(201,184,150,0.15); --border-strong:rgba(201,184,150,0.3);
   --status-green:#7fb069; --status-red:#c75146;
