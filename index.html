@@ -2881,9 +2881,7 @@ const onboardSteps = [
     text: "Изучи их в первую очередь:<br><br>🥩 Стейк Рибай (Мираторг)<br>🍲 Борщ с салом<br>🍕 Пицца Брянская<br>🦐 Креветки в темпуре<br>🍰 Вареники с вишней"
   },
   {
-    icon: "🎯",
-    title: "Проверка знаний",
-    text: "Отлично! Теперь давай проверим, как ты усвоил базовую информацию. Нажми «Далее», чтобы пройти короткий тест в тренажере."
+        text: "Отлично! Теперь давай проверим, как ты усвоил базовую информацию. Нажми «Пройти тест», чтобы открыть TestBook."
   }
 ];
 
@@ -2916,10 +2914,9 @@ function renderOnboardStep() {
 
 function nextOnboardStep() {
   currentOnboardStep++;
-  if (currentOnboardStep >= onboardSteps.length) {
+    if (currentOnboardStep >= onboardSteps.length) {
     closeOnboarding();
-    showTrainer(); // Переходим на вкладку тренажера
-    startQuiz();   // Запускаем тест
+    window.location.href = 'test.html'; // Переходим в TestBook
   } else {
     renderOnboardStep();
   }
